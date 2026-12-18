@@ -1,0 +1,3347 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TEST KANJI IRODORI 2 — BUKU IRODORI PINK, KUNING, ORANYE</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI','Hiragino Sans','Yu Gothic',sans-serif;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);min-height:100vh;display:flex;justify-content:center;align-items:center;padding:20px}
+.container{background:#fff;border-radius:20px;box-shadow:0 20px 60px rgba(0,0,0,.3);max-width:780px;width:100%;padding:30px;position:relative;transition:transform .2s}
+.container.shake{animation:shakeAnim .35s}
+@keyframes shakeAnim{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}50%{transform:translateX(8px)}75%{transform:translateX(-5px)}}
+h1{font-size:1.4em;color:#333;margin-bottom:6px;text-align:center}
+.subtitle{text-align:center;color:#888;font-size:.85em;margin-bottom:20px}
+.menu{text-align:center}.menu .btn{margin-top:10px}
+.menu-desc{color:#666;font-size:.95em;margin-bottom:8px;line-height:1.6}
+.badge-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:16px 0}
+.badge{background:#f0f2ff;color:#667eea;padding:6px 14px;border-radius:20px;font-size:.85em;font-weight:600}
+.mode-explanation{background:#f8f9ff;border-radius:12px;padding:14px 16px;margin:16px 0;text-align:left;font-size:.88em;line-height:1.65;color:#444;border-left:4px solid #667eea}
+.mode-explanation>strong{color:#667eea;display:block;margin-bottom:8px;font-size:.95em}
+.mode-item{margin-bottom:10px;padding-bottom:10px;border-bottom:1px dashed #dde1ff}
+.mode-item:last-child{margin-bottom:0;padding-bottom:0;border-bottom:none}
+.mode-item small{display:block;color:#666;margin-top:3px}
+.session-box{background:#f8f9ff;border:2px dashed #667eea;border-radius:12px;padding:15px;margin:15px 0;text-align:left}
+.session-info{display:flex;align-items:center;gap:8px;font-size:.95em;color:#444;flex-wrap:wrap}
+.session-info strong{color:#667eea;font-family:monospace;font-size:1.1em;background:#e8ecff;padding:2px 8px;border-radius:6px}
+.session-btn{background:#667eea;color:#fff;border:none;padding:10px 15px;border-radius:8px;cursor:pointer;font-size:.85em;margin-top:10px;width:100%;font-weight:700}
+.input-group{text-align:left;margin-bottom:15px}
+.input-group label{display:block;font-size:.9em;font-weight:600;color:#444;margin-bottom:5px}
+.input-group input{width:100%;padding:12px;border:1px solid #ccc;border-radius:8px;font-size:1em;outline:none}
+.progress-bar{height:8px;background:#eee;border-radius:10px;overflow:hidden;margin-bottom:20px}
+.progress-fill{height:100%;background:linear-gradient(90deg,#667eea,#764ba2);width:0%;transition:width .3s}
+.info-row{display:flex;justify-content:space-between;align-items:center;font-size:.85em;color:#666;margin-bottom:12px;font-weight:600;gap:8px;flex-wrap:wrap}
+.timer-box{background:#fff3cd;color:#856404;padding:4px 12px;border-radius:20px;font-weight:700;font-size:.85em}
+.timer-box.warning{background:#f8d7da;color:#721c24;animation:pulse 1s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.live-rank-box{display:none;background:linear-gradient(135deg,#0f172a,#1e293b);color:#fff;border-radius:12px;padding:10px 14px;margin-bottom:14px;box-shadow:0 4px 15px rgba(15,23,42,.25)}
+.live-rank-box.show{display:block}
+.live-rank-header{display:flex;justify-content:space-between;align-items:center;font-size:.8em;color:#94a3b8;font-weight:700;margin-bottom:8px;flex-wrap:wrap;gap:6px}
+.my-rank-pill{background:linear-gradient(90deg,#f59e0b,#eab308);color:#111;padding:3px 10px;border-radius:999px;font-weight:800;font-size:.95em}
+.live-rank-strip{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.rank-chip{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);border-radius:8px;padding:5px 10px;font-size:.78em;white-space:nowrap;display:flex;align-items:center;gap:6px}
+.rank-chip.me{background:rgba(245,158,11,.25);border-color:#f59e0b;color:#fef08a;font-weight:700}
+.rank-chip.out{opacity:.55;text-decoration:line-through}
+.game-hud{display:none;justify-content:space-between;align-items:center;background:linear-gradient(90deg,#ff6b6b,#feca57);color:#fff;padding:10px 16px;border-radius:12px;margin-bottom:14px;font-weight:800;box-shadow:0 4px 15px rgba(255,107,107,.3);flex-wrap:wrap;gap:8px}
+.game-hud.show{display:flex}
+.hearts{font-size:1.15em;letter-spacing:2px}
+.combo-badge{background:rgba(0,0,0,.25);padding:4px 12px;border-radius:20px;font-size:.9em;transition:transform .2s}
+.combo-badge.pop{transform:scale(1.25);background:#222}
+.game-points{font-size:1.05em}
+.battle-hud{display:none;flex-direction:column;gap:10px;background:linear-gradient(135deg,#1e1b4b,#312e81);color:#fff;padding:14px 16px;border-radius:14px;margin-bottom:14px;box-shadow:0 6px 20px rgba(30,27,75,.35)}
+.battle-hud.show{display:flex}
+.battle-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.points-meter{flex:1;min-width:210px}
+.points-label{display:flex;justify-content:space-between;font-size:.85em;font-weight:700;margin-bottom:4px;gap:8px;flex-wrap:wrap}
+.points-bar-track{height:12px;background:rgba(255,255,255,.16);border-radius:999px;overflow:hidden;position:relative}
+.points-bar-fill{height:100%;background:linear-gradient(90deg,#22c55e,#eab308);transition:width .3s,background .3s}
+.points-bar-fill.danger-zone{background:linear-gradient(90deg,#ef4444,#f97316)}
+.battle-stats{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:.83em;font-weight:700}
+.pill-pts{background:#f59e0b;color:#111;padding:4px 10px;border-radius:20px}
+.pill-pts.negative{background:#fee2e2;color:#991b1b}
+.pill-ammo{background:#ec4899;color:#fff;padding:4px 10px;border-radius:20px}
+.pill-shield{background:linear-gradient(90deg,#10b981,#059669);color:#fff;padding:4px 10px;border-radius:20px;display:none}
+.pill-shield.active{display:inline-block}
+.pill-freeze{background:#06b6d4;color:#06283d;padding:4px 10px;border-radius:20px;display:none}
+.pill-freeze.active{display:inline-block}
+.shield-control-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.15);border-radius:10px;padding:10px 12px;flex-wrap:wrap}
+.shield-desc{font-size:.8em;color:#e0e7ff;line-height:1.45;flex:1;min-width:200px}
+.shield-btn{border:none;border-radius:8px;padding:8px 13px;font-size:.8em;font-weight:800;cursor:pointer;background:linear-gradient(90deg,#10b981,#059669);color:#fff;box-shadow:0 3px 10px rgba(16,185,129,.35);transition:transform .12s,opacity .15s}
+.shield-btn:hover:not(:disabled){transform:scale(1.04)}
+.shield-btn:disabled{opacity:.4;cursor:not-allowed}
+.shield-banner{display:none;background:rgba(16,185,129,.22);border:1px solid #34d399;color:#a7f3d0;border-radius:10px;padding:9px 12px;font-size:.82em;line-height:1.45}
+.shield-banner.show{display:block}
+.freeze-banner{display:none;background:rgba(6,182,212,.18);border:1px solid #22d3ee;color:#a5f3fc;border-radius:10px;padding:9px 12px;font-size:.82em;line-height:1.45}
+.freeze-banner.show{display:block}
+.rivals-box{background:rgba(255,255,255,.08);border-radius:10px;padding:10px}
+.rivals-title{font-size:.78em;text-transform:uppercase;letter-spacing:.5px;color:#c7d2fe;margin-bottom:8px;font-weight:700}
+.rivals-list{display:flex;flex-direction:column;gap:6px;max-height:150px;overflow-y:auto}
+.rival-item{display:flex;justify-content:space-between;align-items:center;background:rgba(0,0,0,.22);padding:7px 10px;border-radius:8px;gap:8px;font-size:.84em;flex-wrap:wrap}
+.rival-meta{display:flex;flex-direction:column}
+.rival-sub{font-size:.75em;color:#fde68a}
+.rival-actions{display:flex;gap:6px;flex-wrap:wrap}
+.atk-btn{border:none;border-radius:7px;padding:6px 10px;font-size:.75em;font-weight:800;cursor:pointer;color:#fff;transition:transform .12s,opacity .15s}
+.atk-btn:hover:not(:disabled){transform:scale(1.05)}
+.atk-btn:disabled{opacity:.35;cursor:not-allowed}
+.atk-pts{background:linear-gradient(90deg,#ef4444,#dc2626)}
+.atk-time{background:linear-gradient(90deg,#06b6d4,#2563eb)}
+.bonus-float{position:absolute;top:25px;right:35px;color:#28a745;font-weight:900;font-size:1.25em;opacity:0;pointer-events:none;z-index:100}
+.bonus-float.animate{animation:floatUp 1s ease-out forwards}
+@keyframes floatUp{0%{opacity:1;transform:translateY(0) scale(.9)}100%{opacity:0;transform:translateY(-35px) scale(1.15)}}
+.question{font-size:1.05em;color:#222;margin-bottom:20px;line-height:1.75;min-height:60px;white-space:pre-line}
+.options{display:flex;flex-direction:column;gap:10px;margin-bottom:20px}
+.option{padding:14px 18px;border:2px solid #e0e0e0;border-radius:12px;cursor:pointer;font-size:1em;color:#333;background:#fafafa;text-align:left;display:flex;align-items:center;gap:10px;transition:all .15s}
+.option:hover:not(.disabled){border-color:#667eea;background:#f0f2ff;transform:translateX(4px)}
+.option .label{font-weight:700;color:#667eea;min-width:22px}
+.option.correct{background:#d4edda;border-color:#28a745;color:#155724}.option.correct .label{color:#28a745}
+.option.wrong{background:#f8d7da;border-color:#dc3545;color:#721c24}.option.wrong .label{color:#dc3545}
+.option.disabled{cursor:not-allowed}.option.selected{border-color:#667eea;background:#e8ecff}
+.feedback{padding:12px 14px;border-radius:10px;font-weight:600;margin-bottom:15px;display:none;text-align:left;line-height:1.6}
+.feedback.show{display:block}.feedback.correct{background:#d4edda;color:#155724}.feedback.wrong{background:#f8d7da;color:#721c24}
+.feedback small{display:block;margin-top:6px;font-weight:400;opacity:.85;white-space:pre-line}
+.btn{width:100%;padding:14px;border:none;border-radius:12px;font-size:1em;font-weight:700;cursor:pointer;background:linear-gradient(90deg,#667eea,#764ba2);color:#fff}
+.btn:disabled{opacity:.5;cursor:not-allowed}.btn.secondary{background:#eee;color:#333}.btn.success{background:linear-gradient(90deg,#28a745,#20c997)}.btn.danger{background:linear-gradient(90deg,#dc3545,#c82333)}
+.btn.game{background:linear-gradient(90deg,#ff6b6b,#f0932b);color:#fff;box-shadow:0 4px 15px rgba(240,147,43,.35)}
+.btn.battle{background:linear-gradient(90deg,#ec4899,#8b5cf6);color:#fff;box-shadow:0 4px 15px rgba(139,92,246,.35)}
+.btn-row{display:flex;gap:10px}
+.result-screen{text-align:center;display:none}.result-screen.show{display:block}
+.score-big{font-size:3.5em;font-weight:800;background:linear-gradient(90deg,#667eea,#764ba2);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin:10px 0}
+.result-detail{color:#666;margin-bottom:20px;font-size:1.05em;line-height:1.6}
+.live-standings-card{background:#f8f9ff;border:1px solid #dde1ff;border-radius:12px;padding:14px;margin:16px 0;text-align:left}
+.live-standings-card h3{font-size:1em;color:#333;margin-bottom:10px}
+.review-list{text-align:left;margin-top:20px;max-height:420px;overflow-y:auto}
+.review-item{padding:12px;border-bottom:1px solid #eee;font-size:.9em}
+.review-item.correct{border-left:4px solid #28a745}.review-item.wrong{border-left:4px solid #dc3545}
+.review-q{font-weight:600;margin-bottom:4px;color:#333;white-space:pre-line}.review-a{color:#666;font-size:.9em}
+.review-a .ok{color:#28a745;font-weight:700}.review-a .no{color:#dc3545;font-weight:700}
+.review-p{color:#444;margin-top:6px;font-size:.88em;background:#f8f9ff;padding:8px 10px;border-radius:6px;border-left:3px solid #667eea;white-space:pre-line}
+.lb-table{width:100%;border-collapse:collapse;margin-top:8px;font-size:.9em}
+.lb-table th,.lb-table td{padding:8px 10px;text-align:left;border-bottom:1px solid #eee}
+.lb-table th{background:#f0f2ff;color:#667eea;font-weight:700}
+.lb-table tr.me-row{background:#fff8e1;font-weight:700}
+.lb-empty{color:#999;text-align:center;padding:24px;font-style:italic}
+.hidden{display:none!important}
+.countdown-overlay{position:fixed;inset:0;background:rgba(20,20,40,.92);display:flex;justify-content:center;align-items:center;z-index:9999;flex-direction:column;opacity:0;pointer-events:none;transition:opacity .35s}
+.countdown-overlay.show{opacity:1;pointer-events:auto}
+.countdown-number{font-size:8rem;font-weight:900;color:#fff;text-shadow:0 0 40px rgba(102,126,234,.9),0 0 80px rgba(118,75,162,.8);line-height:1;transform:scale(.4);opacity:0;letter-spacing:4px;text-align:center}
+.countdown-number.pop{animation:countdownPop .85s cubic-bezier(.2,.9,.3,1.3) forwards}
+.countdown-number.go{font-size:4.5rem;background:linear-gradient(90deg,#ffd86b,#ff8fb1,#a78bfa);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:6px}
+@keyframes countdownPop{0%{transform:scale(.4) rotate(-8deg);opacity:0}40%{transform:scale(1.15) rotate(2deg);opacity:1}70%{transform:scale(1);opacity:1}100%{transform:scale(1.3);opacity:0}}
+.countdown-hint{color:#cfd4ff;font-size:.95em;letter-spacing:1px;margin-top:20px;opacity:0;animation:hintFade 1s .3s forwards;text-transform:uppercase}
+@keyframes hintFade{to{opacity:.8}}
+.lobby-header{background:linear-gradient(90deg,#667eea,#764ba2);color:#fff;padding:14px 18px;border-radius:12px;display:flex;justify-content:space-between;align-items:center;font-weight:700;margin-bottom:12px}
+.lobby-header .count-pill{background:#fff;color:#667eea;padding:4px 12px;border-radius:20px;font-size:.95em}
+.lobby-list-wrap{background:#f8f9ff;border-radius:12px;padding:12px;max-height:440px;overflow-y:auto;margin-bottom:15px;border:1px solid #e0e6ff}
+.student-row{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;margin-bottom:8px;background:#fff;border-left:4px solid #667eea;flex-wrap:wrap}
+.student-row.kicked{background:#f8d7da;border-left-color:#dc3545;opacity:.7}
+.student-row.finished{background:#d4edda;border-left-color:#28a745}
+.rank-badge{background:#eef2ff;color:#4f46e5;font-weight:800;padding:3px 9px;border-radius:8px;font-size:.82em;min-width:38px;text-align:center}
+.rank-badge.top1{background:#fef3c7;color:#b45309}
+.rank-badge.top2{background:#f1f5f9;color:#475569}
+.rank-badge.top3{background:#ffedd5;color:#c2410c}
+.points-pill-teacher{background:#fffbeb;border:1px solid #fcd34d;color:#92400e;font-weight:800;padding:2px 8px;border-radius:8px;font-size:.78em;margin-left:6px}
+.points-pill-teacher.neg{background:#fef2f2;border-color:#fca5a5;color:#991b1b}
+.student-info{flex:1;min-width:180px}.student-info strong{color:#333;font-size:.95em}.student-meta{font-size:.76em;color:#666;margin-top:3px;line-height:1.45}
+.progress-strip{display:flex;gap:2px;flex-wrap:wrap;margin:5px 0}
+.pcell{width:14px;height:14px;border-radius:3px;background:#e0e0e0}.pcell.correct{background:#28a745}.pcell.wrong{background:#dc3545}
+.kick-btn{background:#dc3545;color:#fff;border:none;padding:6px 12px;border-radius:6px;cursor:pointer;font-size:.75em;font-weight:700}
+.kick-btn:disabled{background:#ccc;cursor:not-allowed}
+.restore-btn{background:#28a745;color:#fff;border:none;padding:6px 12px;border-radius:6px;cursor:pointer;font-size:.75em;font-weight:700;animation:restorePulse 1.5s infinite}
+.allow-btn{background:#667eea;color:#fff;border:none;padding:6px 12px;border-radius:6px;cursor:pointer;font-size:.75em;font-weight:700}
+@keyframes restorePulse{0%,100%{box-shadow:0 0 0 0 rgba(40,167,69,.5)}50%{box-shadow:0 0 0 5px rgba(40,167,69,0)}}
+.notice-box{background:#fff3cd;border-left:4px solid #ffc107;color:#856404;padding:14px 16px;border-radius:10px;font-weight:600;font-size:.92em;line-height:1.5;margin:15px 0;text-align:left}
+.btn-start-big{background:linear-gradient(90deg,#28a745,#20c997)!important;font-size:1.1em!important;padding:16px!important;animation:startPulse 2s infinite}
+@keyframes startPulse{0%,100%{box-shadow:0 6px 20px rgba(40,167,69,.35)}50%{box-shadow:0 6px 30px rgba(40,167,69,.6)}}
+.live-dot{display:inline-block;width:8px;height:8px;background:#28a745;border-radius:50%;margin-right:6px;animation:liveBlink 1.2s infinite}
+@keyframes liveBlink{0%,100%{opacity:1}50%{opacity:.3}}
+.badge-status{display:inline-block;padding:2px 8px;border-radius:10px;font-size:.7em;font-weight:700;margin-left:6px}
+.badge-status.waiting{background:#fff3cd;color:#856404}.badge-status.playing{background:#cce5ff;color:#004085}.badge-status.done{background:#d4edda;color:#155724}.badge-status.out{background:#f8d7da;color:#721c24}
+#retry-send-btn{display:none;max-width:280px;margin:0 auto 12px auto;background:linear-gradient(90deg,#ffc107,#fd7e14)!important;color:#fff!important;font-size:.92em}
+#toast-notification{position:fixed;top:20px;left:50%;transform:translateX(-50%);background:#333;color:#fff;padding:14px 22px;border-radius:10px;z-index:10000;font-weight:600;box-shadow:0 4px 20px rgba(0,0,0,.4);max-width:90%;text-align:center;opacity:0;transition:opacity .3s;pointer-events:none}
+@media(max-width:500px){.container{padding:20px}.countdown-number{font-size:6rem}.countdown-number.go{font-size:2.8rem}.pcell{width:12px;height:12px}}
+</style>
+</head>
+<body>
+<div class="container" id="main-container">
+<div id="bonus-float" class="bonus-float">+150</div>
+<div id="countdown-overlay" class="countdown-overlay"><div id="countdown-number" class="countdown-number"></div><div class="countdown-hint" id="countdown-hint">Bersiap…</div></div>
+
+<div id="menu-screen" class="menu">
+<h1>🌸 TEST KANJI IRODORI 2</h1><p class="subtitle" id="menu-subtitle">0 Soal • BUKU IRODORI PINK, KUNING, ORANYE</p>
+<div class="badge-row"><span class="badge" id="timer-badge">⏱️ Min 30s</span><span class="badge">🔀 Soal Acak</span><span class="badge">🏆 Live Ranking</span><span class="badge">⚔️🛡️ Battle &amp; Perisai</span></div>
+<div class="session-box"><div class="session-info">🗂️ Sesi Aktif: <strong id="session-id-display">Memuat...</strong></div><p style="font-size:.8em;color:#666;margin-top:8px;">*Klik tombol di bawah untuk menyalin link sesi ini dan bagikan ke teman/siswa di sesi yang sama.</p><button class="session-btn" id="copy-session-btn">📋 Salin Link Sesi</button></div>
+<div class="input-group"><label>Nama Siswa</label><input type="text" id="student-name" placeholder="Masukkan nama lengkap..." /></div>
+<div class="input-group"><label>Kelas</label><input type="text" id="student-class" placeholder="Contoh: X-A / XII IPA 1" /></div>
+<p class="menu-desc">Pilih mode di bawah ini:</p>
+<div class="mode-explanation">
+  <strong>📖 Penjelasan Mode &amp; Kontrol Guru</strong>
+  <div class="mode-item"><strong>🎯 Mode Latihan</strong><small>Langsung mulai mandiri, feedback benar/salah langsung. <b>Mode ini 100% offline</b> — tidak butuh koneksi internet ke server.</small></div>
+  <div class="mode-item"><strong>🎮 Mode Game (3 Nyawa &amp; Combo — Mulai oleh Guru)</strong><small>Masuk ruang tunggu, menunggu guru menekan MULAI. 3 Nyawa (❤️❤️❤️), timer cepat, bonus kecepatan, streak combo, dan <b>peringkat poin real-time</b>!</small></div>
+  <div class="mode-item"><strong>⚔️ Mode Serang Antar Teman + Perisai Rahasia (Mulai oleh Guru)</strong><small>Selain menyerang teman (-40 Poin), kamu bisa mengaktifkan <b>🛡️ Perisai Rahasia</b> (hanya terlihat di layarmu). Jika lawan menyerang saat perisaimu aktif, serangan otomatis <b>memantul ke penyerang</b> dan baru ketahuan saat notif gagal serang muncul &amp; poinnya berkurang!</small></div>
+  <div class="mode-item"><strong>📊 Mode Ujian (Mulai oleh Guru)</strong><small>Masuk ruang tunggu, menunggu guru menekan MULAI. Hasil di akhir.</small></div>
+</div>
+<button class="btn" id="start-normal-btn">🎯 Mode Latihan (Feedback Langsung • Offline)</button>
+<button class="btn game" id="start-game-btn">🎮 Mode Game (3 Nyawa &amp; Combo • Tunggu Guru)</button>
+<button class="btn battle" id="start-battle-btn">⚔️ Mode Serang Antar Teman + Perisai (Tunggu Guru)</button>
+<button class="btn secondary" id="start-exam-btn">📊 Mode Ujian (Tunggu Guru)</button>
+<button class="btn secondary" id="show-lb-btn">🏆 Lihat Leaderboard</button>
+</div>
+
+<div id="waiting-screen" class="hidden">
+<h1 id="waiting-title">⏳ Ruang Tunggu Sesi</h1><p class="subtitle" id="waiting-subtitle">Menunggu instruksi guru untuk memulai…</p>
+<div class="lobby-header"><span><span class="live-dot"></span>👥 SISWA SUDAH LOGIN</span><span class="count-pill" id="waiting-count">0</span></div>
+<div class="lobby-list-wrap" id="waiting-list"><p class="lb-empty">Belum ada siswa yang login.</p></div>
+<div class="notice-box" id="waiting-notice">🔔 <b>Sesi ini akan dimulai oleh guru. Bersiaplah!</b><br><span style="font-size:.85em;font-weight:400;">Halaman ini update otomatis. Jangan tutup sampai guru menekan MULAI.</span></div>
+<div style="text-align:center;padding:10px;background:#f8f9ff;border-radius:10px;color:#667eea;font-size:.85em;">👋 Login sebagai <strong id="waiting-name">-</strong> (<span id="waiting-class">-</span>) • Mode: <strong id="waiting-mode">-</strong></div>
+<button class="btn secondary" style="margin-top:15px;" id="waiting-back-btn">↩️ Kembali ke Menu</button>
+</div>
+
+<div id="teacher-screen" class="hidden">
+<h1>👨‍🏫 Panel Kontrol Guru</h1><p class="subtitle">Sesi: <strong id="teacher-session">-</strong> • Status: <strong id="teacher-status" style="color:#856404;">WAITING</strong></p>
+<div class="lobby-header"><span><span class="live-dot"></span>👥 PANTAU SISWA &amp; PERINGKAT POIN</span><span class="count-pill" id="teacher-count">0</span></div>
+<div class="lobby-list-wrap" id="teacher-list"><p class="lb-empty">Belum ada siswa yang login.</p></div>
+<button class="btn success btn-start-big" id="teacher-start-btn">▶️ MULAI SESI SEKARANG</button>
+<div class="btn-row" style="margin-top:14px;"><button class="btn danger" id="teacher-end-btn">🛑 AKHIRI SESI</button><button class="btn secondary" id="teacher-reset-btn">🔄 Reset Sesi</button></div>
+<div class="btn-row" style="margin-top:10px;"><button class="btn secondary" id="teacher-copy-link-btn">📋 Salin Link Siswa</button></div>
+</div>
+
+<div id="quiz-screen" class="hidden">
+<div class="live-rank-box" id="live-rank-box">
+  <div class="live-rank-header">
+    <span>🏆 KLASEMEN POIN SESI REAL-TIME</span>
+    <span class="my-rank-pill" id="my-rank-pill">Posisi Kamu: #1 / 1</span>
+  </div>
+  <div class="live-rank-strip" id="live-rank-strip"></div>
+</div>
+
+<div class="game-hud" id="game-hud">
+  <span class="hearts" id="game-lives">❤️❤️❤️</span>
+  <span class="combo-badge" id="game-combo">🔥 Combo x1</span>
+  <span class="game-points" id="game-points">⭐ 0 Poin</span>
+</div>
+
+<div class="battle-hud" id="battle-hud">
+  <div class="battle-top">
+    <div class="points-meter">
+      <div class="points-label">
+        <span>⭐ Poin Battle Kamu</span>
+        <span id="battle-ko-info">Batas KO: -300 Poin</span>
+      </div>
+      <div class="points-bar-track">
+        <div class="points-bar-fill" id="battle-points-fill" style="width:50%"></div>
+      </div>
+    </div>
+    <div class="battle-stats">
+      <span class="pill-pts" id="battle-points">⭐ 0 Poin</span>
+      <span class="pill-ammo" id="battle-ammo">⚡ 0 Serangan</span>
+      <span class="pill-shield" id="battle-shield-pill">🛡️ PERISAI 0s</span>
+      <span class="pill-freeze" id="battle-freeze-pill">❄️ FREEZE 0s</span>
+    </div>
+  </div>
+
+  <div class="shield-control-bar">
+    <div class="shield-desc">
+      🛡️ <b>Mode Bertahan (Perisai Rahasia):</b> Aktifkan perisai selama <span id="shield-dur-label">15</span> detik (biaya: <b>1 ⚡</b> atau <b>75 ⭐</b>). Indikator perisai hanya terlihat di layarmu — lawan baru tahu setelah serangan mereka gagal &amp; poinnya berkurang!
+    </div>
+    <button class="shield-btn" id="activate-shield-btn">🛡️ Aktifkan Perisai</button>
+  </div>
+
+  <div class="shield-banner" id="shield-banner">
+    🛡️ <b>Perisai Bertahan Aktif (Hanya Terlihat di Layarmu)!</b> Serangan lawan akan otomatis berbalik ke penyerang dan mengurangi poin mereka tanpa terlihat sebelumnya oleh lawan.
+  </div>
+  <div class="freeze-banner" id="freeze-banner">
+    ❄️ <b>Mode Freeze / Perlindungan Aktif!</b> Kamu sedang kebal dari serangan poin/waktu lawan agar bisa fokus mengumpulkan poin terlebih dahulu.
+  </div>
+  <div class="rivals-box">
+    <div class="rivals-title">🎯 Daftar Lawan Aktif di Sesi Ini • Serang Poin: -40 Poin (KO di -300 Poin) • Biaya: 1 ⚡ atau 100 ⭐</div>
+    <div class="rivals-list" id="rivals-list"><div style="font-size:.8em;color:#c7d2fe;">Menunggu teman lain masuk Mode Battle di sesi ini...</div></div>
+  </div>
+</div>
+
+<div class="info-row"><span id="progress-text">Soal 0 / 0</span><span id="timer-display" class="timer-box">⏱️ 30s</span><span id="score-text">Benar: 0</span></div>
+<div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+<div class="question" id="question-text"></div><div class="options" id="options-container"></div><div class="feedback" id="feedback"></div>
+<button class="btn" id="next-btn" disabled>Lanjutkan →</button>
+</div>
+
+<div id="result-screen" class="result-screen">
+<h1 id="result-title">🎉 Selesai!</h1>
+<div class="score-big" id="final-score">0</div>
+<p class="result-detail" id="final-detail"></p>
+<p id="send-status" style="color:#667eea;font-weight:600;font-size:.9em;margin-bottom:10px;"></p>
+<button class="btn secondary" id="retry-send-btn">📤 Kirim Ulang Laporan</button>
+
+<div class="live-standings-card hidden" id="result-standings-card">
+  <h3>🏆 Peringkat Sesi Real-Time (Berdasarkan Poin)</h3>
+  <div id="result-standings-list"></div>
+</div>
+
+<div class="review-list" id="review-list"></div>
+<div class="btn-row" style="margin-top:20px;"><button class="btn" id="restart-btn">🔄 Ulangi</button><button class="btn secondary" id="back-menu-btn">🏠 Menu</button></div>
+</div>
+
+<div id="lb-screen" class="hidden"><h1>🏆 Leaderboard</h1><p class="subtitle">Top 10 skor terbaik (tersimpan di browser ini)</p><div id="lb-content"></div><div class="btn-row" style="margin-top:20px;"><button class="btn secondary" id="clear-lb-btn">🗑️ Hapus Semua</button><button class="btn" id="lb-back-btn">🏠 Menu</button></div></div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+<script>
+const GOOGLE_SCRIPT_URL='https://script.google.com/macros/s/AKfycbyMRhzfpI6fJRNe2PDoc1lUMiCiKfQrjKUby0W3tDP92O3zpJtdkOFlWHS4Dtcl4E1L/exec';
+const FIREBASE_CONFIG={apiKey:"AIzaSyDBXvQ3LExfKj9fiqIjdtGEGXZUOE5glH8",authDomain:"latihan-jft-2babd.firebaseapp.com",databaseURL:"https://latihan-jft-2babd-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"latihan-jft-2babd",storageBucket:"latihan-jft-2babd.firebasestorage.app",messagingSenderId:"764329716559",appId:"1:764329716559:web:b946f62d881ab7ab43b33a"};
+const CONFIG={
+  minTimePerQuestion:30,
+  maxTimePerQuestion:120,
+  timePerQuestion:0,
+  gameTimePerQuestion:15,
+  gameMaxLives:3,
+  battleStartPoints:0,
+  battleKoPoints:-300,
+  battleTimePerQuestion:25,
+  battleDamagePoints:40,
+  battleReflectDamagePoints:40,
+  battleWrongPenaltyPoints:15,
+  battleTimeoutPenaltyPoints:20,
+  battleTimeCut:5,
+  battleAttackPointCost:100,
+  battleShieldPointCost:75,
+  battleShieldDurationSec:15,
+  battleHitsBeforeFreeze:2,
+  battleFreezeDurationSec:18,
+  shuffleQuestions:true,
+  shuffleOptions:false,
+  soundEnabled:true,
+  leaderboardKey:'test_kanji_irodori_2_lb_v1',
+  maxLeaderboard:10
+};
+
+let studentName="",studentClass="",isTeacher=false,myStudentId=null,quizEnded=false,resultShown=false,lastReportPayload=null,sendingReport=false,activeListeners=[],quizControlBound=false,wasKicked=false;
+let MY_WAIT_START=0, MY_LOGIN_AT=0, MY_SEEN_STARTED_AT=0;
+let TEACHER_STATUS='waiting', LAST_TEACHER_STUDENTS={};
+
+let gameMode=false, gameLives=3, gameStreak=0, gameMaxStreak=0, gamePoints=0;
+let battleMode=false, battlePoints=0, battleAmmo=0, battleKills=0, latestBattlePlayers={};
+let recentIncomingHits=0, freezeUntilTs=0, shieldUntilTs=0, battleStatusInterval=null;
+let latestSessionStudents={};
+
+let pendingResult = null;
+let quizStartedAt = 0;
+let quizFinishedAt = 0;
+
+let db=null;
+function ensureFirebase(){
+  if(db) return db;
+  if(typeof firebase==='undefined') throw new Error('Firebase SDK gagal dimuat — cek koneksi & refresh halaman.');
+  try{
+    if(!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
+    db=firebase.database();
+  }catch(e){ console.error('Firebase init failed:',e); throw e; }
+  return db;
+}
+
+function getSessionInfo(){const p=new URLSearchParams(window.location.search);const s=p.get('sesi');if(s)return s.replace(/[^a-zA-Z0-9_\-]/g,'');const n=new Date();return `SESI-${n.getFullYear()}${String(n.getMonth()+1).padStart(2,'0')}${String(n.getDate()).padStart(2,'0')}`;}
+let CURRENT_SESSION=getSessionInfo();
+function detectRole(){const p=new URLSearchParams(window.location.search);return p.get('guru')==='1'||p.get('role')==='guru';}
+
+const QUESTIONS=[
+  {
+    "q": "[Irodori Pink] Bagaimana cara membaca kanji 「駅」?",
+    "o": [
+      "えき",
+      "くうこう",
+      "ぎんこう",
+      "ゆうびんきょく"
+    ],
+    "a": 0,
+    "p": "駅 (えき) berarti stasiun kereta. Sumber: BUKU IRODORI PINK."
+  },
+  {
+    "q": "[Irodori Pink] Bagaimana cara membaca kanji 「空港」?",
+    "o": [
+      "びょういん",
+      "くうこう",
+      "せんせい",
+      "あね"
+    ],
+    "a": 1,
+    "p": "空港 (くうこう) berarti bandar udara. Sumber: BUKU IRODORI PINK."
+  },
+  {
+    "q": "[Irodori Pink] Bagaimana cara membaca kanji 「銀行」?",
+    "o": [
+      "いもうと",
+      "かいしゃ",
+      "ぎんこう",
+      "てんき"
+    ],
+    "a": 2,
+    "p": "銀行 (ぎんこう) berarti bank. Sumber: BUKU IRODORI PINK."
+  },
+  {
+    "q": "[Irodori Pink] Bagaimana cara membaca kanji 「郵便局」?",
+    "o": [
+      "なつ",
+      "がくせい",
+      "ぎゅうにゅう",
+      "ゆうびんきょく"
+    ],
+    "a": 3,
+    "p": "郵便局 (ゆうびんきょく) berarti kantor pos. Sumber: BUKU IRODORI PINK."
+  },
+  {
+    "q": "[Irodori Pink] Bagaimana cara membaca kanji 「病院」?",
+    "o": [
+      "びょういん",
+      "あに",
+      "うみ",
+      "はたらく"
+    ],
+    "a": 0,
+    "p": "病院 (びょういん) berarti rumah sakit. Sumber: BUKU IRODORI PINK."
+  },
+  {
+    "q": "[Irodori Pink] Bagaimana cara membaca kanji 「図書館」?",
+    "o": [
+      "いもうと",
+      "としょかん",
+      "あき",
+      "しゅうかん"
+    ],
+    "a": 1,
+    "p": "図書館 (としょかん) berarti perpustakaan. Sumber: BUKU IRODORI PINK."
+  },
+  {
+    "q": "[Irodori Pink] Bagaimana cara membaca kanji 「映画館」?",
+    "o": [
+      "まいとし",
+      "さかな",
+      "えいがかん",
+      "つたえる"
+    ],
+    "a": 2,
+    "p": "映画館 (えいがかん) berarti bioskop. Sumber: BUKU IRODORI PINK."
+  },
+  {
+    "q": "[Irodori Pink] Bagaimana cara membaca kanji 「会社」?",
+    "o": [
+      "かぞく",
+      "たまご",
+      "あんない",
+      "かいしゃ"
+    ],
+    "a": 3,
+    "p": "会社 (かいしゃ) berarti perusahaan. Sumber: BUKU IRODORI PINK."
+  },
+  {
+    "q": "[Irodori Pink] Bagaimana cara membaca kanji 「社員」?",
+    "o": [
+      "しゃいん",
+      "てんき",
+      "しゅうかん",
+      "たまご"
+    ],
+    "a": 0,
+    "p": "社員 (しゃいん) berarti pegawai/karyawan. Sumber: BUKU IRODORI PINK."
+  },
+  {
+    "q": "[Irodori Pink] Bagaimana cara membaca kanji 「先生」?",
+    "o": [
+      "かぜ",
+      "せんせい",
+      "えらぶ",
+      "はな"
+    ],
+    "a": 1,
+    "p": "先生 (せんせい) berarti guru atau dosen. Sumber: BUKU IRODORI PINK."
+  },
+  {
+    "q": "[Irodori Pink] Bagaimana cara membaca kanji 「学生」?",
+    "o": [
+      "ぎんこう",
+      "やま",
+      "がくせい",
+      "まいとし"
+    ],
+    "a": 2,
+    "p": "学生 (がくせい) berarti pelajar atau mahasiswa. Sumber: BUKU IRODORI PINK."
+  },
+  {
+    "q": "[Irodori Pink] Bagaimana cara membaca kanji 「家族」?",
+    "o": [
+      "じゅんび",
+      "き",
+      "せんせい",
+      "かぞく"
+    ],
+    "a": 3,
+    "p": "家族 (かぞく) berarti keluarga. Sumber: BUKU IRODORI PINK."
+  },
+  {
+    "q": "[Irodori Pink] Bagaimana cara membaca kanji 「両親」?",
+    "o": [
+      "りょうしん",
+      "あき",
+      "りょうり",
+      "きめる"
+    ],
+    "a": 0,
+    "p": "両親 (りょうしん) berarti kedua orang tua. Sumber: BUKU IRODORI PINK."
+  },
+  {
+    "q": "[Irodori Pink] Bagaimana cara membaca kanji 「兄」?",
+    "o": [
+      "ひる",
+      "あに",
+      "おちゃ",
+      "かいしゃ"
+    ],
+    "a": 1,
+    "p": "兄 (あに) berarti kakak laki-laki sendiri. Sumber: BUKU IRODORI PINK."
+  },
+  {
+    "q": "[Irodori Pink] Bagaimana cara membaca kanji 「姉」?",
+    "o": [
+      "やま",
+      "まいつき",
+      "あね",
+      "さかな"
+    ],
+    "a": 2,
+    "p": "姉 (あね) berarti kakak perempuan sendiri. Sumber: BUKU IRODORI PINK."
+  },
+  {
+    "q": "[Irodori Pink] Bagaimana cara membaca kanji 「弟」?",
+    "o": [
+      "うみ",
+      "やすむ",
+      "ふゆ",
+      "おとうと"
+    ],
+    "a": 3,
+    "p": "弟 (おとうと) berarti adik laki-laki. Sumber: BUKU IRODORI PINK."
+  },
+  {
+    "q": "[Irodori Pink] Bagaimana cara membaca kanji 「妹」?",
+    "o": [
+      "いもうと",
+      "うる",
+      "しごと",
+      "ばん"
+    ],
+    "a": 0,
+    "p": "妹 (いもうと) berarti adik perempuan. Sumber: BUKU IRODORI PINK."
+  },
+  {
+    "q": "[Irodori Pink] Bagaimana cara membaca kanji 「料理」?",
+    "o": [
+      "せつめい",
+      "りょうり",
+      "えき",
+      "くうこう"
+    ],
+    "a": 1,
+    "p": "料理 (りょうり) berarti masakan atau kuliner. Sumber: BUKU IRODORI PINK."
+  },
+  {
+    "q": "[Irodori Pink] Bagaimana cara membaca kanji 「肉」?",
+    "o": [
+      "よてい",
+      "じゅんび",
+      "にく",
+      "べんり"
+    ],
+    "a": 2,
+    "p": "肉 (にく) berarti daging. Sumber: BUKU IRODORI PINK."
+  },
+  {
+    "q": "[Irodori Pink] Bagaimana cara membaca kanji 「魚」?",
+    "o": [
+      "びょういん",
+      "しゅうかん",
+      "きめる",
+      "さかな"
+    ],
+    "a": 3,
+    "p": "魚 (さかな) berarti ikan. Sumber: BUKU IRODORI PINK."
+  },
+  {
+    "q": "[Irodori Pink] Bagaimana cara membaca kanji 「野菜」?",
+    "o": [
+      "やさい",
+      "きけん",
+      "ゆうびんきょく",
+      "おとうと"
+    ],
+    "a": 0,
+    "p": "野菜 (やさい) berarti sayuran. Sumber: BUKU IRODORI PINK."
+  },
+  {
+    "q": "[Irodori Pink] Bagaimana cara membaca kanji 「果物」?",
+    "o": [
+      "とくべつ",
+      "くだもの",
+      "がくせい",
+      "ゆき"
+    ],
+    "a": 1,
+    "p": "果物 (くだもの) berarti buah-buahan. Sumber: BUKU IRODORI PINK."
+  },
+  {
+    "q": "[Irodori Pink] Bagaimana cara membaca kanji 「卵」?",
+    "o": [
+      "りょうり",
+      "とどける",
+      "たまご",
+      "ふゆ"
+    ],
+    "a": 2,
+    "p": "卵 (たまご) berarti telur. Sumber: BUKU IRODORI PINK."
+  },
+  {
+    "q": "[Irodori Pink] Bagaimana cara membaca kanji 「牛乳」?",
+    "o": [
+      "うる",
+      "えき",
+      "てんき",
+      "ぎゅうにゅう"
+    ],
+    "a": 3,
+    "p": "牛乳 (ぎゅうにゅう) berarti susu sapi. Sumber: BUKU IRODORI PINK."
+  },
+  {
+    "q": "[Irodori Pink] Bagaimana cara membaca kanji 「お茶」?",
+    "o": [
+      "おちゃ",
+      "ゆうびんきょく",
+      "かわ",
+      "あんぜん"
+    ],
+    "a": 0,
+    "p": "お茶 (おちゃ) berarti teh. Sumber: BUKU IRODORI PINK."
+  },
+  {
+    "q": "[Irodori Kuning] Bagaimana cara membaca kanji 「天気」?",
+    "o": [
+      "えいがかん",
+      "てんき",
+      "あさ",
+      "くうこう"
+    ],
+    "a": 1,
+    "p": "天気 (てんき) berarti cuaca. Sumber: BUKU IRODORI KUNING."
+  },
+  {
+    "q": "[Irodori Kuning] Bagaimana cara membaca kanji 「雨」?",
+    "o": [
+      "やすむ",
+      "せんせい",
+      "あめ",
+      "りょうしん"
+    ],
+    "a": 2,
+    "p": "雨 (あめ) berarti hujan. Sumber: BUKU IRODORI KUNING."
+  },
+  {
+    "q": "[Irodori Kuning] Bagaimana cara membaca kanji 「雪」?",
+    "o": [
+      "ぎゅうにゅう",
+      "りょうしん",
+      "そうだん",
+      "ゆき"
+    ],
+    "a": 3,
+    "p": "雪 (ゆき) berarti salju. Sumber: BUKU IRODORI KUNING."
+  },
+  {
+    "q": "[Irodori Kuning] Bagaimana cara membaca kanji 「風」?",
+    "o": [
+      "かぜ",
+      "おとうと",
+      "あんぜん",
+      "はる"
+    ],
+    "a": 0,
+    "p": "風 (かぜ) berarti angin. Sumber: BUKU IRODORI KUNING."
+  },
+  {
+    "q": "[Irodori Kuning] Bagaimana cara membaca kanji 「空」?",
+    "o": [
+      "にく",
+      "そら",
+      "とどける",
+      "やすむ"
+    ],
+    "a": 1,
+    "p": "空 (そら) berarti langit. Sumber: BUKU IRODORI KUNING."
+  },
+  {
+    "q": "[Irodori Kuning] Bagaimana cara membaca kanji 「海」?",
+    "o": [
+      "びょういん",
+      "くだもの",
+      "うみ",
+      "けいけん"
+    ],
+    "a": 2,
+    "p": "海 (うみ) berarti laut. Sumber: BUKU IRODORI KUNING."
+  },
+  {
+    "q": "[Irodori Kuning] Bagaimana cara membaca kanji 「山」?",
+    "o": [
+      "なおす",
+      "おちゃ",
+      "かぞく",
+      "やま"
+    ],
+    "a": 3,
+    "p": "山 (やま) berarti gunung. Sumber: BUKU IRODORI KUNING."
+  },
+  {
+    "q": "[Irodori Kuning] Bagaimana cara membaca kanji 「川」?",
+    "o": [
+      "かわ",
+      "ゆき",
+      "にく",
+      "せんせい"
+    ],
+    "a": 0,
+    "p": "川 (かわ) berarti sungai. Sumber: BUKU IRODORI KUNING."
+  },
+  {
+    "q": "[Irodori Kuning] Bagaimana cara membaca kanji 「花」?",
+    "o": [
+      "うみ",
+      "はな",
+      "てんき",
+      "やさい"
+    ],
+    "a": 1,
+    "p": "花 (はな) berarti bunga. Sumber: BUKU IRODORI KUNING."
+  },
+  {
+    "q": "[Irodori Kuning] Bagaimana cara membaca kanji 「木」?",
+    "o": [
+      "かわ",
+      "はな",
+      "き",
+      "やま"
+    ],
+    "a": 2,
+    "p": "木 (き) berarti pohon. Sumber: BUKU IRODORI KUNING."
+  },
+  {
+    "q": "[Irodori Kuning] Bagaimana cara membaca kanji 「春」?",
+    "o": [
+      "まいつき",
+      "あき",
+      "ひる",
+      "はる"
+    ],
+    "a": 3,
+    "p": "春 (はる) berarti musim semi. Sumber: BUKU IRODORI KUNING."
+  },
+  {
+    "q": "[Irodori Kuning] Bagaimana cara membaca kanji 「夏」?",
+    "o": [
+      "なつ",
+      "ひる",
+      "はたらく",
+      "れんらく"
+    ],
+    "a": 0,
+    "p": "夏 (なつ) berarti musim panas. Sumber: BUKU IRODORI KUNING."
+  },
+  {
+    "q": "[Irodori Kuning] Bagaimana cara membaca kanji 「秋」?",
+    "o": [
+      "まいつき",
+      "あき",
+      "れんらく",
+      "えらぶ"
+    ],
+    "a": 1,
+    "p": "秋 (あき) berarti musim gugur. Sumber: BUKU IRODORI KUNING."
+  },
+  {
+    "q": "[Irodori Kuning] Bagaimana cara membaca kanji 「冬」?",
+    "o": [
+      "きけん",
+      "やすむ",
+      "ふゆ",
+      "えいがかん"
+    ],
+    "a": 2,
+    "p": "冬 (ふゆ) berarti musim dingin. Sumber: BUKU IRODORI KUNING."
+  },
+  {
+    "q": "[Irodori Kuning] Bagaimana cara membaca kanji 「朝」?",
+    "o": [
+      "りょうり",
+      "うる",
+      "なおす",
+      "あさ"
+    ],
+    "a": 3,
+    "p": "朝 (あさ) berarti pagi. Sumber: BUKU IRODORI KUNING."
+  },
+  {
+    "q": "[Irodori Kuning] Bagaimana cara membaca kanji 「昼」?",
+    "o": [
+      "ひる",
+      "せつめい",
+      "としょかん",
+      "かぜ"
+    ],
+    "a": 0,
+    "p": "昼 (ひる) berarti siang. Sumber: BUKU IRODORI KUNING."
+  },
+  {
+    "q": "[Irodori Kuning] Bagaimana cara membaca kanji 「晩」?",
+    "o": [
+      "じゅんび",
+      "ばん",
+      "りょうしん",
+      "あさ"
+    ],
+    "a": 1,
+    "p": "晩 (ばん) berarti malam. Sumber: BUKU IRODORI KUNING."
+  },
+  {
+    "q": "[Irodori Kuning] Bagaimana cara membaca kanji 「毎週」?",
+    "o": [
+      "さかな",
+      "しゅうかん",
+      "まいしゅう",
+      "あんない"
+    ],
+    "a": 2,
+    "p": "毎週 (まいしゅう) berarti setiap minggu. Sumber: BUKU IRODORI KUNING."
+  },
+  {
+    "q": "[Irodori Kuning] Bagaimana cara membaca kanji 「毎月」?",
+    "o": [
+      "ひつよう",
+      "きけん",
+      "あめ",
+      "まいつき"
+    ],
+    "a": 3,
+    "p": "毎月 (まいつき) berarti setiap bulan. Sumber: BUKU IRODORI KUNING."
+  },
+  {
+    "q": "[Irodori Kuning] Bagaimana cara membaca kanji 「毎年」?",
+    "o": [
+      "まいとし",
+      "とくべつ",
+      "はな",
+      "ゆうびんきょく"
+    ],
+    "a": 0,
+    "p": "毎年 (まいとし) berarti setiap tahun. Sumber: BUKU IRODORI KUNING."
+  },
+  {
+    "q": "[Irodori Kuning] Bagaimana cara membaca kanji 「仕事」?",
+    "o": [
+      "とどける",
+      "しごと",
+      "ひる",
+      "あね"
+    ],
+    "a": 1,
+    "p": "仕事 (しごと) berarti pekerjaan. Sumber: BUKU IRODORI KUNING."
+  },
+  {
+    "q": "[Irodori Kuning] Bagaimana cara membaca kanji 「休む」?",
+    "o": [
+      "かう",
+      "えき",
+      "やすむ",
+      "てんき"
+    ],
+    "a": 2,
+    "p": "休む (やすむ) berarti beristirahat atau libur. Sumber: BUKU IRODORI KUNING."
+  },
+  {
+    "q": "[Irodori Kuning] Bagaimana cara membaca kanji 「働く」?",
+    "o": [
+      "なつ",
+      "ゆうびんきょく",
+      "じゅんび",
+      "はたらく"
+    ],
+    "a": 3,
+    "p": "働く (はたらく) berarti bekerja. Sumber: BUKU IRODORI KUNING."
+  },
+  {
+    "q": "[Irodori Kuning] Bagaimana cara membaca kanji 「買う」?",
+    "o": [
+      "かう",
+      "えいがかん",
+      "ひつよう",
+      "はたらく"
+    ],
+    "a": 0,
+    "p": "買う (かう) berarti membeli. Sumber: BUKU IRODORI KUNING."
+  },
+  {
+    "q": "[Irodori Kuning] Bagaimana cara membaca kanji 「売る」?",
+    "o": [
+      "せんせい",
+      "うる",
+      "つたえる",
+      "よてい"
+    ],
+    "a": 1,
+    "p": "売る (うる) berarti menjual. Sumber: BUKU IRODORI KUNING."
+  },
+  {
+    "q": "[Irodori Oranye] Bagaimana cara membaca kanji 「予約」?",
+    "o": [
+      "えいがかん",
+      "りょうしん",
+      "よやく",
+      "えき"
+    ],
+    "a": 2,
+    "p": "予約 (よやく) berarti reservasi atau pemesanan. Sumber: BUKU IRODORI ORANYE."
+  },
+  {
+    "q": "[Irodori Oranye] Bagaimana cara membaca kanji 「案内」?",
+    "o": [
+      "かぞく",
+      "おとうと",
+      "あに",
+      "あんない"
+    ],
+    "a": 3,
+    "p": "案内 (あんない) berarti informasi atau panduan. Sumber: BUKU IRODORI ORANYE."
+  },
+  {
+    "q": "[Irodori Oranye] Bagaimana cara membaca kanji 「説明」?",
+    "o": [
+      "せつめい",
+      "にく",
+      "やさい",
+      "たまご"
+    ],
+    "a": 0,
+    "p": "説明 (せつめい) berarti penjelasan. Sumber: BUKU IRODORI ORANYE."
+  },
+  {
+    "q": "[Irodori Oranye] Bagaimana cara membaca kanji 「相談」?",
+    "o": [
+      "くだもの",
+      "そうだん",
+      "ゆき",
+      "はな"
+    ],
+    "a": 1,
+    "p": "相談 (そうだん) berarti berdiskusi atau berkonsultasi. Sumber: BUKU IRODORI ORANYE."
+  },
+  {
+    "q": "[Irodori Oranye] Bagaimana cara membaca kanji 「連絡」?",
+    "o": [
+      "き",
+      "おちゃ",
+      "れんらく",
+      "まいとし"
+    ],
+    "a": 2,
+    "p": "連絡 (れんらく) berarti menghubungi atau memberi kabar. Sumber: BUKU IRODORI ORANYE."
+  },
+  {
+    "q": "[Irodori Oranye] Bagaimana cara membaca kanji 「準備」?",
+    "o": [
+      "れんしゅう",
+      "ゆき",
+      "ばん",
+      "じゅんび"
+    ],
+    "a": 3,
+    "p": "準備 (じゅんび) berarti persiapan. Sumber: BUKU IRODORI ORANYE."
+  },
+  {
+    "q": "[Irodori Oranye] Bagaimana cara membaca kanji 「練習」?",
+    "o": [
+      "れんしゅう",
+      "うみ",
+      "かう",
+      "とどける"
+    ],
+    "a": 0,
+    "p": "練習 (れんしゅう) berarti latihan. Sumber: BUKU IRODORI ORANYE."
+  },
+  {
+    "q": "[Irodori Oranye] Bagaimana cara membaca kanji 「経験」?",
+    "o": [
+      "はな",
+      "けいけん",
+      "じゅんび",
+      "しゃいん"
+    ],
+    "a": 1,
+    "p": "経験 (けいけん) berarti pengalaman. Sumber: BUKU IRODORI ORANYE."
+  },
+  {
+    "q": "[Irodori Oranye] Bagaimana cara membaca kanji 「習慣」?",
+    "o": [
+      "べんり",
+      "なつ",
+      "しゅうかん",
+      "さかな"
+    ],
+    "a": 2,
+    "p": "習慣 (しゅうかん) berarti kebiasaan. Sumber: BUKU IRODORI ORANYE."
+  },
+  {
+    "q": "[Irodori Oranye] Bagaimana cara membaca kanji 「予定」?",
+    "o": [
+      "うみ",
+      "あさ",
+      "えき",
+      "よてい"
+    ],
+    "a": 3,
+    "p": "予定 (よてい) berarti rencana atau jadwal. Sumber: BUKU IRODORI ORANYE."
+  },
+  {
+    "q": "[Irodori Oranye] Bagaimana cara membaca kanji 「安全」?",
+    "o": [
+      "あんぜん",
+      "まいしゅう",
+      "かいしゃ",
+      "ばん"
+    ],
+    "a": 0,
+    "p": "安全 (あんぜん) berarti aman. Sumber: BUKU IRODORI ORANYE."
+  },
+  {
+    "q": "[Irodori Oranye] Bagaimana cara membaca kanji 「危険」?",
+    "o": [
+      "しごと",
+      "きけん",
+      "あね",
+      "せつめい"
+    ],
+    "a": 1,
+    "p": "危険 (きけん) berarti berbahaya. Sumber: BUKU IRODORI ORANYE."
+  },
+  {
+    "q": "[Irodori Oranye] Bagaimana cara membaca kanji 「必要」?",
+    "o": [
+      "くだもの",
+      "かう",
+      "ひつよう",
+      "とくべつ"
+    ],
+    "a": 2,
+    "p": "必要 (ひつよう) berarti perlu atau dibutuhkan. Sumber: BUKU IRODORI ORANYE."
+  },
+  {
+    "q": "[Irodori Oranye] Bagaimana cara membaca kanji 「便利」?",
+    "o": [
+      "としょかん",
+      "あんない",
+      "かぜ",
+      "べんり"
+    ],
+    "a": 3,
+    "p": "便利 (べんり) berarti praktis. Sumber: BUKU IRODORI ORANYE."
+  },
+  {
+    "q": "[Irodori Oranye] Bagaimana cara membaca kanji 「特別」?",
+    "o": [
+      "とくべつ",
+      "れんらく",
+      "はる",
+      "いもうと"
+    ],
+    "a": 0,
+    "p": "特別 (とくべつ) berarti khusus atau istimewa. Sumber: BUKU IRODORI ORANYE."
+  },
+  {
+    "q": "[Irodori Oranye] Bagaimana cara membaca kanji 「選ぶ」?",
+    "o": [
+      "けいけん",
+      "えらぶ",
+      "まいしゅう",
+      "ゆき"
+    ],
+    "a": 1,
+    "p": "選ぶ (えらぶ) berarti memilih. Sumber: BUKU IRODORI ORANYE."
+  },
+  {
+    "q": "[Irodori Oranye] Bagaimana cara membaca kanji 「決める」?",
+    "o": [
+      "うる",
+      "あんぜん",
+      "きめる",
+      "ふゆ"
+    ],
+    "a": 2,
+    "p": "決める (きめる) berarti memutuskan. Sumber: BUKU IRODORI ORANYE."
+  },
+  {
+    "q": "[Irodori Oranye] Bagaimana cara membaca kanji 「届ける」?",
+    "o": [
+      "うる",
+      "べんり",
+      "れんしゅう",
+      "とどける"
+    ],
+    "a": 3,
+    "p": "届ける (とどける) berarti mengantarkan. Sumber: BUKU IRODORI ORANYE."
+  },
+  {
+    "q": "[Irodori Oranye] Bagaimana cara membaca kanji 「直す」?",
+    "o": [
+      "なおす",
+      "きめる",
+      "べんり",
+      "あんぜん"
+    ],
+    "a": 0,
+    "p": "直す (なおす) berarti memperbaiki. Sumber: BUKU IRODORI ORANYE."
+  },
+  {
+    "q": "[Irodori Oranye] Bagaimana cara membaca kanji 「伝える」?",
+    "o": [
+      "えき",
+      "つたえる",
+      "くうこう",
+      "ぎんこう"
+    ],
+    "a": 1,
+    "p": "伝える (つたえる) berarti menyampaikan. Sumber: BUKU IRODORI ORANYE."
+  },
+  {
+    "q": "[Irodori Pink] Apa arti dari kanji 「駅」 (えき)?",
+    "o": [
+      "bank",
+      "stasiun",
+      "kantor pos",
+      "rumah sakit"
+    ],
+    "a": 1,
+    "p": "駅 (えき) berarti stasiun kereta. Sumber: BUKU IRODORI PINK."
+  },
+  {
+    "q": "[Irodori Pink] Apa arti dari kanji 「空港」 (くうこう)?",
+    "o": [
+      "orang tua",
+      "perusahaan",
+      "bandara",
+      "masakan"
+    ],
+    "a": 2,
+    "p": "空港 (くうこう) berarti bandar udara. Sumber: BUKU IRODORI PINK."
+  },
+  {
+    "q": "[Irodori Pink] Apa arti dari kanji 「銀行」 (ぎんこう)?",
+    "o": [
+      "laut",
+      "orang tua",
+      "buah-buahan",
+      "bank"
+    ],
+    "a": 3,
+    "p": "銀行 (ぎんこう) berarti bank. Sumber: BUKU IRODORI PINK."
+  },
+  {
+    "q": "[Irodori Pink] Apa arti dari kanji 「郵便局」 (ゆうびんきょく)?",
+    "o": [
+      "kantor pos",
+      "masakan",
+      "laut",
+      "setiap bulan"
+    ],
+    "a": 0,
+    "p": "郵便局 (ゆうびんきょく) berarti kantor pos. Sumber: BUKU IRODORI PINK."
+  },
+  {
+    "q": "[Irodori Pink] Apa arti dari kanji 「病院」 (びょういん)?",
+    "o": [
+      "telur",
+      "rumah sakit",
+      "pagi hari",
+      "latihan"
+    ],
+    "a": 1,
+    "p": "病院 (びょういん) berarti rumah sakit. Sumber: BUKU IRODORI PINK."
+  },
+  {
+    "q": "[Irodori Pink] Apa arti dari kanji 「図書館」 (としょかん)?",
+    "o": [
+      "membeli",
+      "salju",
+      "perpustakaan",
+      "menyampaikan"
+    ],
+    "a": 2,
+    "p": "図書館 (としょかん) berarti perpustakaan. Sumber: BUKU IRODORI PINK."
+  },
+  {
+    "q": "[Irodori Pink] Apa arti dari kanji 「映画館」 (えいがかん)?",
+    "o": [
+      "kakak laki-laki",
+      "sungai",
+      "pengalaman",
+      "bioskop"
+    ],
+    "a": 3,
+    "p": "映画館 (えいがかん) berarti bioskop. Sumber: BUKU IRODORI PINK."
+  },
+  {
+    "q": "[Irodori Pink] Apa arti dari kanji 「会社」 (かいしゃ)?",
+    "o": [
+      "perusahaan",
+      "musim gugur",
+      "memutuskan",
+      "hujan"
+    ],
+    "a": 0,
+    "p": "会社 (かいしゃ) berarti perusahaan. Sumber: BUKU IRODORI PINK."
+  },
+  {
+    "q": "[Irodori Pink] Apa arti dari kanji 「社員」 (しゃいん)?",
+    "o": [
+      "setiap minggu",
+      "karyawan",
+      "perpustakaan",
+      "pagi hari"
+    ],
+    "a": 1,
+    "p": "社員 (しゃいん) berarti pegawai/karyawan. Sumber: BUKU IRODORI PINK."
+  },
+  {
+    "q": "[Irodori Pink] Apa arti dari kanji 「先生」 (せんせい)?",
+    "o": [
+      "adik laki-laki",
+      "bekerja",
+      "guru/dosen",
+      "penjelasan"
+    ],
+    "a": 2,
+    "p": "先生 (せんせい) berarti guru atau dosen. Sumber: BUKU IRODORI PINK."
+  },
+  {
+    "q": "[Irodori Pink] Apa arti dari kanji 「学生」 (がくせい)?",
+    "o": [
+      "memilih",
+      "penjelasan",
+      "teh hijau",
+      "mahasiswa/pelajar"
+    ],
+    "a": 3,
+    "p": "学生 (がくせい) berarti pelajar atau mahasiswa. Sumber: BUKU IRODORI PINK."
+  },
+  {
+    "q": "[Irodori Pink] Apa arti dari kanji 「家族」 (かぞく)?",
+    "o": [
+      "keluarga",
+      "pengalaman",
+      "bunga",
+      "karyawan"
+    ],
+    "a": 0,
+    "p": "家族 (かぞく) berarti keluarga. Sumber: BUKU IRODORI PINK."
+  },
+  {
+    "q": "[Irodori Pink] Apa arti dari kanji 「両親」 (りょうしん)?",
+    "o": [
+      "perlu/dibutuhkan",
+      "orang tua",
+      "setiap minggu",
+      "telur"
+    ],
+    "a": 1,
+    "p": "両親 (りょうしん) berarti kedua orang tua. Sumber: BUKU IRODORI PINK."
+  },
+  {
+    "q": "[Irodori Pink] Apa arti dari kanji 「兄」 (あに)?",
+    "o": [
+      "informasi/panduan",
+      "mengantarkan",
+      "kakak laki-laki",
+      "musim semi"
+    ],
+    "a": 2,
+    "p": "兄 (あに) berarti kakak laki-laki sendiri. Sumber: BUKU IRODORI PINK."
+  },
+  {
+    "q": "[Irodori Pink] Apa arti dari kanji 「姉」 (あね)?",
+    "o": [
+      "membeli",
+      "bank",
+      "aman",
+      "kakak perempuan"
+    ],
+    "a": 3,
+    "p": "姉 (あね) berarti kakak perempuan sendiri. Sumber: BUKU IRODORI PINK."
+  },
+  {
+    "q": "[Irodori Pink] Apa arti dari kanji 「弟」 (おとうと)?",
+    "o": [
+      "adik laki-laki",
+      "perusahaan",
+      "menyampaikan",
+      "bahaya"
+    ],
+    "a": 0,
+    "p": "弟 (おとうと) berarti adik laki-laki. Sumber: BUKU IRODORI PINK."
+  },
+  {
+    "q": "[Irodori Pink] Apa arti dari kanji 「妹」 (いもうと)?",
+    "o": [
+      "orang tua",
+      "adik perempuan",
+      "karyawan",
+      "rumah sakit"
+    ],
+    "a": 1,
+    "p": "妹 (いもうと) berarti adik perempuan. Sumber: BUKU IRODORI PINK."
+  },
+  {
+    "q": "[Irodori Pink] Apa arti dari kanji 「料理」 (りょうり)?",
+    "o": [
+      "stasiun",
+      "daging",
+      "masakan",
+      "bandara"
+    ],
+    "a": 2,
+    "p": "料理 (りょうり) berarti masakan atau kuliner. Sumber: BUKU IRODORI PINK."
+  },
+  {
+    "q": "[Irodori Pink] Apa arti dari kanji 「肉」 (にく)?",
+    "o": [
+      "gunung",
+      "susu sapi",
+      "salju",
+      "daging"
+    ],
+    "a": 3,
+    "p": "肉 (にく) berarti daging. Sumber: BUKU IRODORI PINK."
+  },
+  {
+    "q": "[Irodori Pink] Apa arti dari kanji 「魚」 (さかな)?",
+    "o": [
+      "ikan",
+      "angin",
+      "musim panas",
+      "setiap tahun"
+    ],
+    "a": 0,
+    "p": "魚 (さかな) berarti ikan. Sumber: BUKU IRODORI PINK."
+  },
+  {
+    "q": "[Irodori Pink] Apa arti dari kanji 「野菜」 (やさい)?",
+    "o": [
+      "bunga",
+      "sayuran",
+      "pekerjaan",
+      "pengalaman"
+    ],
+    "a": 1,
+    "p": "野菜 (やさい) berarti sayuran. Sumber: BUKU IRODORI PINK."
+  },
+  {
+    "q": "[Irodori Pink] Apa arti dari kanji 「果物」 (くだもの)?",
+    "o": [
+      "kontak/kabar",
+      "musim dingin",
+      "buah-buahan",
+      "stasiun"
+    ],
+    "a": 2,
+    "p": "果物 (くだもの) berarti buah-buahan. Sumber: BUKU IRODORI PINK."
+  },
+  {
+    "q": "[Irodori Pink] Apa arti dari kanji 「卵」 (たまご)?",
+    "o": [
+      "kakak laki-laki",
+      "setiap bulan",
+      "praktis/nyaman",
+      "telur"
+    ],
+    "a": 3,
+    "p": "卵 (たまご) berarti telur. Sumber: BUKU IRODORI PINK."
+  },
+  {
+    "q": "[Irodori Pink] Apa arti dari kanji 「牛乳」 (ぎゅうにゅう)?",
+    "o": [
+      "susu sapi",
+      "membeli",
+      "bank",
+      "salju"
+    ],
+    "a": 0,
+    "p": "牛乳 (ぎゅうにゅう) berarti susu sapi. Sumber: BUKU IRODORI PINK."
+  },
+  {
+    "q": "[Irodori Pink] Apa arti dari kanji 「お茶」 (おちゃ)?",
+    "o": [
+      "konsultasi/diskusi",
+      "teh hijau",
+      "keluarga",
+      "siang hari"
+    ],
+    "a": 1,
+    "p": "お茶 (おちゃ) berarti teh. Sumber: BUKU IRODORI PINK."
+  },
+  {
+    "q": "[Irodori Kuning] Apa arti dari kanji 「天気」 (てんき)?",
+    "o": [
+      "sayuran",
+      "kebiasaan",
+      "cuaca",
+      "konsultasi/diskusi"
+    ],
+    "a": 2,
+    "p": "天気 (てんき) berarti cuaca. Sumber: BUKU IRODORI KUNING."
+  },
+  {
+    "q": "[Irodori Kuning] Apa arti dari kanji 「雨」 (あめ)?",
+    "o": [
+      "memutuskan",
+      "praktis/nyaman",
+      "laut",
+      "hujan"
+    ],
+    "a": 3,
+    "p": "雨 (あめ) berarti hujan. Sumber: BUKU IRODORI KUNING."
+  },
+  {
+    "q": "[Irodori Kuning] Apa arti dari kanji 「雪」 (ゆき)?",
+    "o": [
+      "salju",
+      "memperbaiki",
+      "pagi hari",
+      "guru/dosen"
+    ],
+    "a": 0,
+    "p": "雪 (ゆき) berarti salju. Sumber: BUKU IRODORI KUNING."
+  },
+  {
+    "q": "[Irodori Kuning] Apa arti dari kanji 「風」 (かぜ)?",
+    "o": [
+      "kantor pos",
+      "angin",
+      "membeli",
+      "telur"
+    ],
+    "a": 1,
+    "p": "風 (かぜ) berarti angin. Sumber: BUKU IRODORI KUNING."
+  },
+  {
+    "q": "[Irodori Kuning] Apa arti dari kanji 「空」 (そら)?",
+    "o": [
+      "pengalaman",
+      "karyawan",
+      "langit",
+      "musim panas"
+    ],
+    "a": 2,
+    "p": "空 (そら) berarti langit. Sumber: BUKU IRODORI KUNING."
+  },
+  {
+    "q": "[Irodori Kuning] Apa arti dari kanji 「海」 (うみ)?",
+    "o": [
+      "menjual",
+      "kakak laki-laki",
+      "memutuskan",
+      "laut"
+    ],
+    "a": 3,
+    "p": "海 (うみ) berarti laut. Sumber: BUKU IRODORI KUNING."
+  },
+  {
+    "q": "[Irodori Kuning] Apa arti dari kanji 「山」 (やま)?",
+    "o": [
+      "gunung",
+      "daging",
+      "perpustakaan",
+      "perlu/dibutuhkan"
+    ],
+    "a": 0,
+    "p": "山 (やま) berarti gunung. Sumber: BUKU IRODORI KUNING."
+  },
+  {
+    "q": "[Irodori Kuning] Apa arti dari kanji 「川」 (かわ)?",
+    "o": [
+      "susu sapi",
+      "sungai",
+      "kakak perempuan",
+      "perpustakaan"
+    ],
+    "a": 1,
+    "p": "川 (かわ) berarti sungai. Sumber: BUKU IRODORI KUNING."
+  },
+  {
+    "q": "[Irodori Kuning] Apa arti dari kanji 「花」 (はな)?",
+    "o": [
+      "susu sapi",
+      "angin",
+      "bunga",
+      "daging"
+    ],
+    "a": 2,
+    "p": "花 (はな) berarti bunga. Sumber: BUKU IRODORI KUNING."
+  },
+  {
+    "q": "[Irodori Kuning] Apa arti dari kanji 「木」 (き)?",
+    "o": [
+      "gunung",
+      "bunga",
+      "sungai",
+      "pohon"
+    ],
+    "a": 3,
+    "p": "木 (き) berarti pohon. Sumber: BUKU IRODORI KUNING."
+  },
+  {
+    "q": "[Irodori Kuning] Apa arti dari kanji 「春」 (はる)?",
+    "o": [
+      "musim semi",
+      "pagi hari",
+      "setiap minggu",
+      "pekerjaan"
+    ],
+    "a": 0,
+    "p": "春 (はる) berarti musim semi. Sumber: BUKU IRODORI KUNING."
+  },
+  {
+    "q": "[Irodori Kuning] Apa arti dari kanji 「夏」 (なつ)?",
+    "o": [
+      "setiap tahun",
+      "musim panas",
+      "informasi/panduan",
+      "kebiasaan"
+    ],
+    "a": 1,
+    "p": "夏 (なつ) berarti musim panas. Sumber: BUKU IRODORI KUNING."
+  },
+  {
+    "q": "[Irodori Kuning] Apa arti dari kanji 「秋」 (あき)?",
+    "o": [
+      "aman",
+      "menjual",
+      "musim gugur",
+      "bandara"
+    ],
+    "a": 2,
+    "p": "秋 (あき) berarti musim gugur. Sumber: BUKU IRODORI KUNING."
+  },
+  {
+    "q": "[Irodori Kuning] Apa arti dari kanji 「冬」 (ふゆ)?",
+    "o": [
+      "kakak perempuan",
+      "kontak/kabar",
+      "menyampaikan",
+      "musim dingin"
+    ],
+    "a": 3,
+    "p": "冬 (ふゆ) berarti musim dingin. Sumber: BUKU IRODORI KUNING."
+  },
+  {
+    "q": "[Irodori Kuning] Apa arti dari kanji 「朝」 (あさ)?",
+    "o": [
+      "pagi hari",
+      "rencana/jadwal",
+      "karyawan",
+      "salju"
+    ],
+    "a": 0,
+    "p": "朝 (あさ) berarti pagi. Sumber: BUKU IRODORI KUNING."
+  },
+  {
+    "q": "[Irodori Kuning] Apa arti dari kanji 「昼」 (ひる)?",
+    "o": [
+      "khusus/spesial",
+      "siang hari",
+      "masakan",
+      "malam hari"
+    ],
+    "a": 1,
+    "p": "昼 (ひる) berarti siang. Sumber: BUKU IRODORI KUNING."
+  },
+  {
+    "q": "[Irodori Kuning] Apa arti dari kanji 「晩」 (ばん)?",
+    "o": [
+      "hujan",
+      "menyampaikan",
+      "malam hari",
+      "kontak/kabar"
+    ],
+    "a": 2,
+    "p": "晩 (ばん) berarti malam. Sumber: BUKU IRODORI KUNING."
+  },
+  {
+    "q": "[Irodori Kuning] Apa arti dari kanji 「毎週」 (まいしゅう)?",
+    "o": [
+      "mengantarkan",
+      "rumah sakit",
+      "musim semi",
+      "setiap minggu"
+    ],
+    "a": 3,
+    "p": "毎週 (まいしゅう) berarti setiap minggu. Sumber: BUKU IRODORI KUNING."
+  },
+  {
+    "q": "[Irodori Kuning] Apa arti dari kanji 「毎月」 (まいつき)?",
+    "o": [
+      "setiap bulan",
+      "guru/dosen",
+      "pekerjaan",
+      "mahasiswa/pelajar"
+    ],
+    "a": 0,
+    "p": "毎月 (まいつき) berarti setiap bulan. Sumber: BUKU IRODORI KUNING."
+  },
+  {
+    "q": "[Irodori Kuning] Apa arti dari kanji 「毎年」 (まいとし)?",
+    "o": [
+      "kakak perempuan",
+      "setiap tahun",
+      "kontak/kabar",
+      "susu sapi"
+    ],
+    "a": 1,
+    "p": "毎年 (まいとし) berarti setiap tahun. Sumber: BUKU IRODORI KUNING."
+  },
+  {
+    "q": "[Irodori Kuning] Apa arti dari kanji 「仕事」 (しごと)?",
+    "o": [
+      "praktis/nyaman",
+      "ikan",
+      "pekerjaan",
+      "musim panas"
+    ],
+    "a": 2,
+    "p": "仕事 (しごと) berarti pekerjaan. Sumber: BUKU IRODORI KUNING."
+  },
+  {
+    "q": "[Irodori Kuning] Apa arti dari kanji 「休む」 (やすむ)?",
+    "o": [
+      "reservasi/pemesanan",
+      "teh hijau",
+      "bank",
+      "beristirahat/libur"
+    ],
+    "a": 3,
+    "p": "休む (やすむ) berarti beristirahat atau libur. Sumber: BUKU IRODORI KUNING."
+  },
+  {
+    "q": "[Irodori Kuning] Apa arti dari kanji 「働く」 (はたらく)?",
+    "o": [
+      "bekerja",
+      "langit",
+      "keluarga",
+      "praktis/nyaman"
+    ],
+    "a": 0,
+    "p": "働く (はたらく) berarti bekerja. Sumber: BUKU IRODORI KUNING."
+  },
+  {
+    "q": "[Irodori Kuning] Apa arti dari kanji 「買う」 (かう)?",
+    "o": [
+      "pohon",
+      "membeli",
+      "sayuran",
+      "bioskop"
+    ],
+    "a": 1,
+    "p": "買う (かう) berarti membeli. Sumber: BUKU IRODORI KUNING."
+  },
+  {
+    "q": "[Irodori Kuning] Apa arti dari kanji 「売る」 (うる)?",
+    "o": [
+      "langit",
+      "pagi hari",
+      "menjual",
+      "ikan"
+    ],
+    "a": 2,
+    "p": "売る (うる) berarti menjual. Sumber: BUKU IRODORI KUNING."
+  },
+  {
+    "q": "[Irodori Oranye] Apa arti dari kanji 「予約」 (よやく)?",
+    "o": [
+      "sungai",
+      "setiap tahun",
+      "musim dingin",
+      "reservasi/pemesanan"
+    ],
+    "a": 3,
+    "p": "予約 (よやく) berarti reservasi atau pemesanan. Sumber: BUKU IRODORI ORANYE."
+  },
+  {
+    "q": "[Irodori Oranye] Apa arti dari kanji 「案内」 (あんない)?",
+    "o": [
+      "informasi/panduan",
+      "menjual",
+      "bekerja",
+      "pekerjaan"
+    ],
+    "a": 0,
+    "p": "案内 (あんない) berarti informasi atau panduan. Sumber: BUKU IRODORI ORANYE."
+  },
+  {
+    "q": "[Irodori Oranye] Apa arti dari kanji 「説明」 (せつめい)?",
+    "o": [
+      "persiapan",
+      "penjelasan",
+      "pengalaman",
+      "rencana/jadwal"
+    ],
+    "a": 1,
+    "p": "説明 (せつめい) berarti penjelasan. Sumber: BUKU IRODORI ORANYE."
+  },
+  {
+    "q": "[Irodori Oranye] Apa arti dari kanji 「相談」 (そうだん)?",
+    "o": [
+      "memutuskan",
+      "aman",
+      "konsultasi/diskusi",
+      "bank"
+    ],
+    "a": 2,
+    "p": "相談 (そうだん) berarti berdiskusi atau berkonsultasi. Sumber: BUKU IRODORI ORANYE."
+  },
+  {
+    "q": "[Irodori Oranye] Apa arti dari kanji 「連絡」 (れんらく)?",
+    "o": [
+      "adik laki-laki",
+      "memilih",
+      "perpustakaan",
+      "kontak/kabar"
+    ],
+    "a": 3,
+    "p": "連絡 (れんらく) berarti menghubungi atau memberi kabar. Sumber: BUKU IRODORI ORANYE."
+  },
+  {
+    "q": "[Irodori Oranye] Apa arti dari kanji 「準備」 (じゅんび)?",
+    "o": [
+      "persiapan",
+      "stasiun",
+      "kakak perempuan",
+      "angin"
+    ],
+    "a": 0,
+    "p": "準備 (じゅんび) berarti persiapan. Sumber: BUKU IRODORI ORANYE."
+  },
+  {
+    "q": "[Irodori Oranye] Apa arti dari kanji 「練習」 (れんしゅう)?",
+    "o": [
+      "perpustakaan",
+      "latihan",
+      "susu sapi",
+      "malam hari"
+    ],
+    "a": 1,
+    "p": "練習 (れんしゅう) berarti latihan. Sumber: BUKU IRODORI ORANYE."
+  },
+  {
+    "q": "[Irodori Oranye] Apa arti dari kanji 「経験」 (けいけん)?",
+    "o": [
+      "sungai",
+      "mahasiswa/pelajar",
+      "pengalaman",
+      "kontak/kabar"
+    ],
+    "a": 2,
+    "p": "経験 (けいけん) berarti pengalaman. Sumber: BUKU IRODORI ORANYE."
+  },
+  {
+    "q": "[Irodori Oranye] Apa arti dari kanji 「習慣」 (しゅうかん)?",
+    "o": [
+      "memperbaiki",
+      "adik laki-laki",
+      "malam hari",
+      "kebiasaan"
+    ],
+    "a": 3,
+    "p": "習慣 (しゅうかん) berarti kebiasaan. Sumber: BUKU IRODORI ORANYE."
+  },
+  {
+    "q": "[Irodori Oranye] Apa arti dari kanji 「予定」 (よてい)?",
+    "o": [
+      "rencana/jadwal",
+      "sayuran",
+      "reservasi/pemesanan",
+      "keluarga"
+    ],
+    "a": 0,
+    "p": "予定 (よてい) berarti rencana atau jadwal. Sumber: BUKU IRODORI ORANYE."
+  },
+  {
+    "q": "[Irodori Oranye] Apa arti dari kanji 「安全」 (あんぜん)?",
+    "o": [
+      "cuaca",
+      "aman",
+      "rencana/jadwal",
+      "teh hijau"
+    ],
+    "a": 1,
+    "p": "安全 (あんぜん) berarti aman. Sumber: BUKU IRODORI ORANYE."
+  },
+  {
+    "q": "[Irodori Oranye] Apa arti dari kanji 「危険」 (きけん)?",
+    "o": [
+      "menyampaikan",
+      "laut",
+      "bahaya",
+      "musim gugur"
+    ],
+    "a": 2,
+    "p": "危険 (きけん) berarti berbahaya. Sumber: BUKU IRODORI ORANYE."
+  },
+  {
+    "q": "[Irodori Oranye] Apa arti dari kanji 「必要」 (ひつよう)?",
+    "o": [
+      "reservasi/pemesanan",
+      "musim semi",
+      "karyawan",
+      "perlu/dibutuhkan"
+    ],
+    "a": 3,
+    "p": "必要 (ひつよう) berarti perlu atau dibutuhkan. Sumber: BUKU IRODORI ORANYE."
+  },
+  {
+    "q": "[Irodori Oranye] Apa arti dari kanji 「便利」 (べんり)?",
+    "o": [
+      "praktis/nyaman",
+      "siang hari",
+      "masakan",
+      "khusus/spesial"
+    ],
+    "a": 0,
+    "p": "便利 (べんり) berarti praktis. Sumber: BUKU IRODORI ORANYE."
+  },
+  {
+    "q": "[Irodori Oranye] Apa arti dari kanji 「特別」 (とくべつ)?",
+    "o": [
+      "pekerjaan",
+      "khusus/spesial",
+      "hujan",
+      "perusahaan"
+    ],
+    "a": 1,
+    "p": "特別 (とくべつ) berarti khusus atau istimewa. Sumber: BUKU IRODORI ORANYE."
+  },
+  {
+    "q": "[Irodori Oranye] Apa arti dari kanji 「選ぶ」 (えらぶ)?",
+    "o": [
+      "musim semi",
+      "reservasi/pemesanan",
+      "memilih",
+      "sayuran"
+    ],
+    "a": 2,
+    "p": "選ぶ (えらぶ) berarti memilih. Sumber: BUKU IRODORI ORANYE."
+  },
+  {
+    "q": "[Irodori Oranye] Apa arti dari kanji 「決める」 (きめる)?",
+    "o": [
+      "bunga",
+      "persiapan",
+      "setiap tahun",
+      "memutuskan"
+    ],
+    "a": 3,
+    "p": "決める (きめる) berarti memutuskan. Sumber: BUKU IRODORI ORANYE."
+  },
+  {
+    "q": "[Irodori Oranye] Apa arti dari kanji 「届ける」 (とどける)?",
+    "o": [
+      "mengantarkan",
+      "aman",
+      "konsultasi/diskusi",
+      "beristirahat/libur"
+    ],
+    "a": 0,
+    "p": "届ける (とどける) berarti mengantarkan. Sumber: BUKU IRODORI ORANYE."
+  },
+  {
+    "q": "[Irodori Oranye] Apa arti dari kanji 「直す」 (なおす)?",
+    "o": [
+      "memilih",
+      "memperbaiki",
+      "perlu/dibutuhkan",
+      "rencana/jadwal"
+    ],
+    "a": 1,
+    "p": "直す (なおす) berarti memperbaiki. Sumber: BUKU IRODORI ORANYE."
+  },
+  {
+    "q": "[Irodori Oranye] Apa arti dari kanji 「伝える」 (つたえる)?",
+    "o": [
+      "bank",
+      "bandara",
+      "menyampaikan",
+      "kantor pos"
+    ],
+    "a": 2,
+    "p": "伝える (つたえる) berarti menyampaikan. Sumber: BUKU IRODORI ORANYE."
+  },
+  {
+    "q": "[Irodori Pink] Pilih kanji yang tepat untuk 「えき」 (stasiun).",
+    "o": [
+      "郵便局",
+      "銀行",
+      "駅",
+      "病院"
+    ],
+    "a": 2,
+    "p": "Kanji yang tepat adalah 駅 (えき = stasiun). Sumber: BUKU IRODORI PINK."
+  },
+  {
+    "q": "[Irodori Pink] Pilih kanji yang tepat untuk 「くうこう」 (bandara).",
+    "o": [
+      "姉",
+      "病院",
+      "先生",
+      "空港"
+    ],
+    "a": 3,
+    "p": "Kanji yang tepat adalah 空港 (くうこう = bandara). Sumber: BUKU IRODORI PINK."
+  },
+  {
+    "q": "[Irodori Pink] Pilih kanji yang tepat untuk 「ぎんこう」 (bank).",
+    "o": [
+      "銀行",
+      "映画館",
+      "弟",
+      "お茶"
+    ],
+    "a": 0,
+    "p": "Kanji yang tepat adalah 銀行 (ぎんこう = bank). Sumber: BUKU IRODORI PINK."
+  },
+  {
+    "q": "[Irodori Pink] Pilih kanji yang tepat untuk 「ゆうびんきょく」 (kantor pos).",
+    "o": [
+      "社員",
+      "郵便局",
+      "果物",
+      "木"
+    ],
+    "a": 1,
+    "p": "Kanji yang tepat adalah 郵便局 (ゆうびんきょく = kantor pos). Sumber: BUKU IRODORI PINK."
+  },
+  {
+    "q": "[Irodori Pink] Pilih kanji yang tepat untuk 「びょういん」 (rumah sakit).",
+    "o": [
+      "雪",
+      "学生",
+      "病院",
+      "毎年"
+    ],
+    "a": 2,
+    "p": "Kanji yang tepat adalah 病院 (びょういん = rumah sakit). Sumber: BUKU IRODORI PINK."
+  },
+  {
+    "q": "[Irodori Pink] Pilih kanji yang tepat untuk 「としょかん」 (perpustakaan).",
+    "o": [
+      "連絡",
+      "両親",
+      "花",
+      "図書館"
+    ],
+    "a": 3,
+    "p": "Kanji yang tepat adalah 図書館 (としょかん = perpustakaan). Sumber: BUKU IRODORI PINK."
+  },
+  {
+    "q": "[Irodori Pink] Pilih kanji yang tepat untuk 「えいがかん」 (bioskop).",
+    "o": [
+      "映画館",
+      "姉",
+      "朝",
+      "特別"
+    ],
+    "a": 0,
+    "p": "Kanji yang tepat adalah 映画館 (えいがかん = bioskop). Sumber: BUKU IRODORI PINK."
+  },
+  {
+    "q": "[Irodori Pink] Pilih kanji yang tepat untuk 「かいしゃ」 (perusahaan).",
+    "o": [
+      "妹",
+      "会社",
+      "仕事",
+      "病院"
+    ],
+    "a": 1,
+    "p": "Kanji yang tepat adalah 会社 (かいしゃ = perusahaan). Sumber: BUKU IRODORI PINK."
+  },
+  {
+    "q": "[Irodori Pink] Pilih kanji yang tepat untuk 「しゃいん」 (karyawan).",
+    "o": [
+      "案内",
+      "肉",
+      "社員",
+      "弟"
+    ],
+    "a": 2,
+    "p": "Kanji yang tepat adalah 社員 (しゃいん = karyawan). Sumber: BUKU IRODORI PINK."
+  },
+  {
+    "q": "[Irodori Pink] Pilih kanji yang tepat untuk 「せんせい」 (guru/dosen).",
+    "o": [
+      "天気",
+      "野菜",
+      "経験",
+      "先生"
+    ],
+    "a": 3,
+    "p": "Kanji yang tepat adalah 先生 (せんせい = guru/dosen). Sumber: BUKU IRODORI PINK."
+  },
+  {
+    "q": "[Irodori Pink] Pilih kanji yang tepat untuk 「がくせい」 (mahasiswa/pelajar).",
+    "o": [
+      "学生",
+      "卵",
+      "便利",
+      "春"
+    ],
+    "a": 0,
+    "p": "Kanji yang tepat adalah 学生 (がくせい = mahasiswa/pelajar). Sumber: BUKU IRODORI PINK."
+  },
+  {
+    "q": "[Irodori Pink] Pilih kanji yang tepat untuk 「かぞく」 (keluarga).",
+    "o": [
+      "お茶",
+      "家族",
+      "伝える",
+      "仕事"
+    ],
+    "a": 1,
+    "p": "Kanji yang tepat adalah 家族 (かぞく = keluarga). Sumber: BUKU IRODORI PINK."
+  },
+  {
+    "q": "[Irodori Pink] Pilih kanji yang tepat untuk 「りょうしん」 (orang tua).",
+    "o": [
+      "図書館",
+      "雨",
+      "両親",
+      "準備"
+    ],
+    "a": 2,
+    "p": "Kanji yang tepat adalah 両親 (りょうしん = orang tua). Sumber: BUKU IRODORI PINK."
+  },
+  {
+    "q": "[Irodori Pink] Pilih kanji yang tepat untuk 「あに」 (kakak laki-laki).",
+    "o": [
+      "選ぶ",
+      "風",
+      "家族",
+      "兄"
+    ],
+    "a": 3,
+    "p": "Kanji yang tepat adalah 兄 (あに = kakak laki-laki). Sumber: BUKU IRODORI PINK."
+  },
+  {
+    "q": "[Irodori Pink] Pilih kanji yang tepat untuk 「あね」 (kakak perempuan).",
+    "o": [
+      "姉",
+      "海",
+      "肉",
+      "図書館"
+    ],
+    "a": 0,
+    "p": "Kanji yang tepat adalah 姉 (あね = kakak perempuan). Sumber: BUKU IRODORI PINK."
+  },
+  {
+    "q": "[Irodori Pink] Pilih kanji yang tepat untuk 「おとうと」 (adik laki-laki).",
+    "o": [
+      "川",
+      "弟",
+      "お茶",
+      "妹"
+    ],
+    "a": 1,
+    "p": "Kanji yang tepat adalah 弟 (おとうと = adik laki-laki). Sumber: BUKU IRODORI PINK."
+  },
+  {
+    "q": "[Irodori Pink] Pilih kanji yang tepat untuk 「いもうと」 (adik perempuan).",
+    "o": [
+      "海",
+      "木",
+      "妹",
+      "雨"
+    ],
+    "a": 2,
+    "p": "Kanji yang tepat adalah 妹 (いもうと = adik perempuan). Sumber: BUKU IRODORI PINK."
+  },
+  {
+    "q": "[Irodori Pink] Pilih kanji yang tepat untuk 「りょうり」 (masakan).",
+    "o": [
+      "空港",
+      "夏",
+      "駅",
+      "料理"
+    ],
+    "a": 3,
+    "p": "Kanji yang tepat adalah 料理 (りょうり = masakan). Sumber: BUKU IRODORI PINK."
+  },
+  {
+    "q": "[Irodori Pink] Pilih kanji yang tepat untuk 「にく」 (daging).",
+    "o": [
+      "肉",
+      "冬",
+      "毎週",
+      "休む"
+    ],
+    "a": 0,
+    "p": "Kanji yang tepat adalah 肉 (にく = daging). Sumber: BUKU IRODORI PINK."
+  },
+  {
+    "q": "[Irodori Pink] Pilih kanji yang tepat untuk 「さかな」 (ikan).",
+    "o": [
+      "昼",
+      "魚",
+      "買う",
+      "練習"
+    ],
+    "a": 1,
+    "p": "Kanji yang tepat adalah 魚 (さかな = ikan). Sumber: BUKU IRODORI PINK."
+  },
+  {
+    "q": "[Irodori Pink] Pilih kanji yang tepat untuk 「やさい」 (sayuran).",
+    "o": [
+      "連絡",
+      "毎週",
+      "野菜",
+      "決める"
+    ],
+    "a": 2,
+    "p": "Kanji yang tepat adalah 野菜 (やさい = sayuran). Sumber: BUKU IRODORI PINK."
+  },
+  {
+    "q": "[Irodori Pink] Pilih kanji yang tepat untuk 「くだもの」 (buah-buahan).",
+    "o": [
+      "映画館",
+      "毎年",
+      "安全",
+      "果物"
+    ],
+    "a": 3,
+    "p": "Kanji yang tepat adalah 果物 (くだもの = buah-buahan). Sumber: BUKU IRODORI PINK."
+  },
+  {
+    "q": "[Irodori Pink] Pilih kanji yang tepat untuk 「たまご」 (telur).",
+    "o": [
+      "卵",
+      "休む",
+      "決める",
+      "妹"
+    ],
+    "a": 0,
+    "p": "Kanji yang tepat adalah 卵 (たまご = telur). Sumber: BUKU IRODORI PINK."
+  },
+  {
+    "q": "[Irodori Pink] Pilih kanji yang tepat untuk 「ぎゅうにゅう」 (susu sapi).",
+    "o": [
+      "買う",
+      "牛乳",
+      "銀行",
+      "雪"
+    ],
+    "a": 1,
+    "p": "Kanji yang tepat adalah 牛乳 (ぎゅうにゅう = susu sapi). Sumber: BUKU IRODORI PINK."
+  },
+  {
+    "q": "[Irodori Pink] Pilih kanji yang tepat untuk 「おちゃ」 (teh hijau).",
+    "o": [
+      "社員",
+      "予約",
+      "お茶",
+      "秋"
+    ],
+    "a": 2,
+    "p": "Kanji yang tepat adalah お茶 (おちゃ = teh hijau). Sumber: BUKU IRODORI PINK."
+  },
+  {
+    "q": "[Irodori Kuning] Pilih kanji yang tepat untuk 「てんき」 (cuaca).",
+    "o": [
+      "働く",
+      "説明",
+      "姉",
+      "天気"
+    ],
+    "a": 3,
+    "p": "Kanji yang tepat adalah 天気 (てんき = cuaca). Sumber: BUKU IRODORI KUNING."
+  },
+  {
+    "q": "[Irodori Kuning] Pilih kanji yang tepat untuk 「あめ」 (hujan).",
+    "o": [
+      "雨",
+      "連絡",
+      "野菜",
+      "経験"
+    ],
+    "a": 0,
+    "p": "Kanji yang tepat adalah 雨 (あめ = hujan). Sumber: BUKU IRODORI KUNING."
+  },
+  {
+    "q": "[Irodori Kuning] Pilih kanji yang tepat untuk 「ゆき」 (salju).",
+    "o": [
+      "練習",
+      "雪",
+      "雨",
+      "届ける"
+    ],
+    "a": 1,
+    "p": "Kanji yang tepat adalah 雪 (ゆき = salju). Sumber: BUKU IRODORI KUNING."
+  },
+  {
+    "q": "[Irodori Kuning] Pilih kanji yang tepat untuk 「かぜ」 (angin).",
+    "o": [
+      "花",
+      "習慣",
+      "風",
+      "会社"
+    ],
+    "a": 2,
+    "p": "Kanji yang tepat adalah 風 (かぜ = angin). Sumber: BUKU IRODORI KUNING."
+  },
+  {
+    "q": "[Irodori Kuning] Pilih kanji yang tepat untuk 「そら」 (langit).",
+    "o": [
+      "料理",
+      "安全",
+      "朝",
+      "空"
+    ],
+    "a": 3,
+    "p": "Kanji yang tepat adalah 空 (そら = langit). Sumber: BUKU IRODORI KUNING."
+  },
+  {
+    "q": "[Irodori Kuning] Pilih kanji yang tepat untuk 「うみ」 (laut).",
+    "o": [
+      "海",
+      "必要",
+      "仕事",
+      "雪"
+    ],
+    "a": 0,
+    "p": "Kanji yang tepat adalah 海 (うみ = laut). Sumber: BUKU IRODORI KUNING."
+  },
+  {
+    "q": "[Irodori Kuning] Pilih kanji yang tepat untuk 「やま」 (gunung).",
+    "o": [
+      "特別",
+      "山",
+      "案内",
+      "冬"
+    ],
+    "a": 1,
+    "p": "Kanji yang tepat adalah 山 (やま = gunung). Sumber: BUKU IRODORI KUNING."
+  },
+  {
+    "q": "[Irodori Kuning] Pilih kanji yang tepat untuk 「かわ」 (sungai).",
+    "o": [
+      "経験",
+      "決める",
+      "川",
+      "買う"
+    ],
+    "a": 2,
+    "p": "Kanji yang tepat adalah 川 (かわ = sungai). Sumber: BUKU IRODORI KUNING."
+  },
+  {
+    "q": "[Irodori Kuning] Pilih kanji yang tepat untuk 「はな」 (bunga).",
+    "o": [
+      "習慣",
+      "直す",
+      "便利",
+      "花"
+    ],
+    "a": 3,
+    "p": "Kanji yang tepat adalah 花 (はな = bunga). Sumber: BUKU IRODORI KUNING."
+  },
+  {
+    "q": "[Irodori Kuning] Pilih kanji yang tepat untuk 「き」 (pohon).",
+    "o": [
+      "木",
+      "駅",
+      "伝える",
+      "直す"
+    ],
+    "a": 0,
+    "p": "Kanji yang tepat adalah 木 (き = pohon). Sumber: BUKU IRODORI KUNING."
+  },
+  {
+    "q": "[Irodori Kuning] Pilih kanji yang tepat untuk 「はる」 (musim semi).",
+    "o": [
+      "銀行",
+      "春",
+      "図書館",
+      "社員"
+    ],
+    "a": 1,
+    "p": "Kanji yang tepat adalah 春 (はる = musim semi). Sumber: BUKU IRODORI KUNING."
+  },
+  {
+    "q": "[Irodori Kuning] Pilih kanji yang tepat untuk 「なつ」 (musim panas).",
+    "o": [
+      "家族",
+      "病院",
+      "夏",
+      "肉"
+    ],
+    "a": 2,
+    "p": "Kanji yang tepat adalah 夏 (なつ = musim panas). Sumber: BUKU IRODORI KUNING."
+  },
+  {
+    "q": "[Irodori Kuning] Pilih kanji yang tepat untuk 「あき」 (musim gugur).",
+    "o": [
+      "風",
+      "映画館",
+      "料理",
+      "秋"
+    ],
+    "a": 3,
+    "p": "Kanji yang tepat adalah 秋 (あき = musim gugur). Sumber: BUKU IRODORI KUNING."
+  },
+  {
+    "q": "[Irodori Kuning] Pilih kanji yang tepat untuk 「ふゆ」 (musim dingin).",
+    "o": [
+      "冬",
+      "社員",
+      "牛乳",
+      "朝"
+    ],
+    "a": 0,
+    "p": "Kanji yang tepat adalah 冬 (ふゆ = musim dingin). Sumber: BUKU IRODORI KUNING."
+  },
+  {
+    "q": "[Irodori Kuning] Pilih kanji yang tepat untuk 「あさ」 (pagi hari).",
+    "o": [
+      "学生",
+      "朝",
+      "空",
+      "売る"
+    ],
+    "a": 1,
+    "p": "Kanji yang tepat adalah 朝 (あさ = pagi hari). Sumber: BUKU IRODORI KUNING."
+  },
+  {
+    "q": "[Irodori Kuning] Pilih kanji yang tepat untuk 「ひる」 (siang hari).",
+    "o": [
+      "春",
+      "両親",
+      "昼",
+      "予定"
+    ],
+    "a": 2,
+    "p": "Kanji yang tepat adalah 昼 (ひる = siang hari). Sumber: BUKU IRODORI KUNING."
+  },
+  {
+    "q": "[Irodori Kuning] Pilih kanji yang tepat untuk 「ばん」 (malam hari).",
+    "o": [
+      "伝える",
+      "姉",
+      "毎週",
+      "晩"
+    ],
+    "a": 3,
+    "p": "Kanji yang tepat adalah 晩 (ばん = malam hari). Sumber: BUKU IRODORI KUNING."
+  },
+  {
+    "q": "[Irodori Kuning] Pilih kanji yang tepat untuk 「まいしゅう」 (setiap minggu).",
+    "o": [
+      "毎週",
+      "妹",
+      "買う",
+      "先生"
+    ],
+    "a": 0,
+    "p": "Kanji yang tepat adalah 毎週 (まいしゅう = setiap minggu). Sumber: BUKU IRODORI KUNING."
+  },
+  {
+    "q": "[Irodori Kuning] Pilih kanji yang tepat untuk 「まいつき」 (setiap bulan).",
+    "o": [
+      "肉",
+      "毎月",
+      "連絡",
+      "魚"
+    ],
+    "a": 1,
+    "p": "Kanji yang tepat adalah 毎月 (まいつき = setiap bulan). Sumber: BUKU IRODORI KUNING."
+  },
+  {
+    "q": "[Irodori Kuning] Pilih kanji yang tepat untuk 「まいとし」 (setiap tahun).",
+    "o": [
+      "安全",
+      "野菜",
+      "毎年",
+      "空"
+    ],
+    "a": 2,
+    "p": "Kanji yang tepat adalah 毎年 (まいとし = setiap tahun). Sumber: BUKU IRODORI KUNING."
+  },
+  {
+    "q": "[Irodori Kuning] Pilih kanji yang tepat untuk 「しごと」 (pekerjaan).",
+    "o": [
+      "朝",
+      "卵",
+      "決める",
+      "仕事"
+    ],
+    "a": 3,
+    "p": "Kanji yang tepat adalah 仕事 (しごと = pekerjaan). Sumber: BUKU IRODORI KUNING."
+  },
+  {
+    "q": "[Irodori Kuning] Pilih kanji yang tepat untuk 「やすむ」 (beristirahat/libur).",
+    "o": [
+      "休む",
+      "お茶",
+      "銀行",
+      "予約"
+    ],
+    "a": 0,
+    "p": "Kanji yang tepat adalah 休む (やすむ = beristirahat/libur). Sumber: BUKU IRODORI KUNING."
+  },
+  {
+    "q": "[Irodori Kuning] Pilih kanji yang tepat untuk 「はたらく」 (bekerja).",
+    "o": [
+      "雨",
+      "働く",
+      "社員",
+      "安全"
+    ],
+    "a": 1,
+    "p": "Kanji yang tepat adalah 働く (はたらく = bekerja). Sumber: BUKU IRODORI KUNING."
+  },
+  {
+    "q": "[Irodori Kuning] Pilih kanji yang tepat untuk 「かう」 (membeli).",
+    "o": [
+      "姉",
+      "風",
+      "買う",
+      "駅"
+    ],
+    "a": 2,
+    "p": "Kanji yang tepat adalah 買う (かう = membeli). Sumber: BUKU IRODORI KUNING."
+  },
+  {
+    "q": "[Irodori Kuning] Pilih kanji yang tepat untuk 「うる」 (menjual).",
+    "o": [
+      "学生",
+      "海",
+      "野菜",
+      "売る"
+    ],
+    "a": 3,
+    "p": "Kanji yang tepat adalah 売る (うる = menjual). Sumber: BUKU IRODORI KUNING."
+  },
+  {
+    "q": "[Irodori Oranye] Pilih kanji yang tepat untuk 「よやく」 (reservasi/pemesanan).",
+    "o": [
+      "予約",
+      "川",
+      "雨",
+      "野菜"
+    ],
+    "a": 0,
+    "p": "Kanji yang tepat adalah 予約 (よやく = reservasi/pemesanan). Sumber: BUKU IRODORI ORANYE."
+  },
+  {
+    "q": "[Irodori Oranye] Pilih kanji yang tepat untuk 「あんない」 (informasi/panduan).",
+    "o": [
+      "木",
+      "案内",
+      "川",
+      "海"
+    ],
+    "a": 1,
+    "p": "Kanji yang tepat adalah 案内 (あんない = informasi/panduan). Sumber: BUKU IRODORI ORANYE."
+  },
+  {
+    "q": "[Irodori Oranye] Pilih kanji yang tepat untuk 「せつめい」 (penjelasan).",
+    "o": [
+      "冬",
+      "夏",
+      "説明",
+      "昼"
+    ],
+    "a": 2,
+    "p": "Kanji yang tepat adalah 説明 (せつめい = penjelasan). Sumber: BUKU IRODORI ORANYE."
+  },
+  {
+    "q": "[Irodori Oranye] Pilih kanji yang tepat untuk 「そうだん」 (konsultasi/diskusi).",
+    "o": [
+      "予約",
+      "冬",
+      "毎年",
+      "相談"
+    ],
+    "a": 3,
+    "p": "Kanji yang tepat adalah 相談 (そうだん = konsultasi/diskusi). Sumber: BUKU IRODORI ORANYE."
+  },
+  {
+    "q": "[Irodori Oranye] Pilih kanji yang tepat untuk 「れんらく」 (kontak/kabar).",
+    "o": [
+      "連絡",
+      "昼",
+      "予約",
+      "危険"
+    ],
+    "a": 0,
+    "p": "Kanji yang tepat adalah 連絡 (れんらく = kontak/kabar). Sumber: BUKU IRODORI ORANYE."
+  },
+  {
+    "q": "[Irodori Oranye] Pilih kanji yang tepat untuk 「じゅんび」 (persiapan).",
+    "o": [
+      "毎週",
+      "準備",
+      "経験",
+      "空港"
+    ],
+    "a": 1,
+    "p": "Kanji yang tepat adalah 準備 (じゅんび = persiapan). Sumber: BUKU IRODORI ORANYE."
+  },
+  {
+    "q": "[Irodori Oranye] Pilih kanji yang tepat untuk 「れんしゅう」 (latihan).",
+    "o": [
+      "便利",
+      "毎年",
+      "練習",
+      "家族"
+    ],
+    "a": 2,
+    "p": "Kanji yang tepat adalah 練習 (れんしゅう = latihan). Sumber: BUKU IRODORI ORANYE."
+  },
+  {
+    "q": "[Irodori Oranye] Pilih kanji yang tepat untuk 「けいけん」 (pengalaman).",
+    "o": [
+      "果物",
+      "休む",
+      "伝える",
+      "経験"
+    ],
+    "a": 3,
+    "p": "Kanji yang tepat adalah 経験 (けいけん = pengalaman). Sumber: BUKU IRODORI ORANYE."
+  },
+  {
+    "q": "[Irodori Oranye] Pilih kanji yang tepat untuk 「しゅうかん」 (kebiasaan).",
+    "o": [
+      "習慣",
+      "買う",
+      "図書館",
+      "山"
+    ],
+    "a": 0,
+    "p": "Kanji yang tepat adalah 習慣 (しゅうかん = kebiasaan). Sumber: BUKU IRODORI ORANYE."
+  },
+  {
+    "q": "[Irodori Oranye] Pilih kanji yang tepat untuk 「よてい」 (rencana/jadwal).",
+    "o": [
+      "予約",
+      "予定",
+      "家族",
+      "晩"
+    ],
+    "a": 1,
+    "p": "Kanji yang tepat adalah 予定 (よてい = rencana/jadwal). Sumber: BUKU IRODORI ORANYE."
+  }
+];
+const EXAM_CONFIG={idManual:'TEST-KANJI-IRODORI-2',namaManual:'TEST KANJI IRODORI 2'};
+function generateExamFingerprint(){const s=JSON.stringify(QUESTIONS.map(q=>({q:q.q,o:q.o,a:q.a})));let h=0;for(let i=0;i<s.length;i++){h=((h<<5)-h)+s.charCodeAt(i);h=h&h;}return 'UJIAN-'+Math.abs(h).toString(36).toUpperCase();}
+function getExamInfo(){const p=new URLSearchParams(window.location.search);const u=p.get('ujian'),n=p.get('nama');if(u)return{id:u.replace(/[^a-zA-Z0-9_\-]/g,''),nama:n||u,auto:false};if(EXAM_CONFIG.idManual)return{id:EXAM_CONFIG.idManual,nama:EXAM_CONFIG.namaManual||EXAM_CONFIG.idManual,auto:false};const f=generateExamFingerprint();return{id:f,nama:`Ujian ${f.replace('UJIAN-','')}`,auto:true};}
+let CURRENT_EXAM=getExamInfo();
+
+function getSelectedModeLabel(){
+  if(battleMode)return 'Mode Serang Antar Teman + Perisai';
+  if(gameMode)return 'Mode Game (3 Nyawa & Combo)';
+  if(examMode)return 'Mode Ujian';
+  return 'Mode Latihan';
+}
+function getSelectedModeKey(){
+  if(battleMode)return 'battle';
+  if(gameMode)return 'game';
+  if(examMode)return 'exam';
+  return 'latihan';
+}
+function updateSessionUI(){document.getElementById('session-id-display').textContent=CURRENT_SESSION;const b=document.querySelector('.session-box');if(b&&!document.getElementById('exam-info-display')){const d=document.createElement('div');d.id='exam-info-display';d.style.cssText='margin-top:10px;padding-top:10px;border-top:1px dashed #dde1ff;font-size:.85em;color:#555;';d.innerHTML=`📝 Materi: <strong style="color:#667eea;">${CURRENT_EXAM.nama}</strong> • BUKU IRODORI PINK, KUNING, ORANYE<br><span style="font-size:.9em;color:#888;">ID: <code>${CURRENT_EXAM.id}</code></span>`;b.appendChild(d);}}
+function copySessionLink(){const u=new URL(window.location.href);u.searchParams.set('sesi',CURRENT_SESSION);u.searchParams.set('ujian',CURRENT_EXAM.id);u.searchParams.set('nama',CURRENT_EXAM.nama);const l=u.toString();if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(l).then(()=>alert('✅ Link Berhasil Disalin!\n\nBagikan link ini ke teman/siswa agar masuk di sesi yang sama:\n'+l)).catch(()=>prompt('Salin link ini:',l));}else prompt('Salin link ini:',l);}
+function makeStudentId(n,c){return (n+'__'+c).toLowerCase().replace(/[.$#\[\]\/\s]+/g,'_').replace(/[^a-z0-9_]/g,'');}
+function sessionRef(p){return ensureFirebase().ref(`sessions/${CURRENT_SESSION}/${p}`);}
+
+async function fbRegister(n,c,modeText,modeKey){
+  myStudentId=makeStudentId(n,c);
+  MY_LOGIN_AT=Date.now();MY_WAIT_START=MY_LOGIN_AT;wasKicked=false;
+  try{await sessionRef(`kicked/${myStudentId}`).remove();}catch(e){}
+  await sessionRef(`students/${myStudentId}`).update({
+    nama:n,kelas:c,mode:modeText||'Mode Ujian',modeKey:modeKey||'exam',
+    points:0,lives:modeKey==='game'?CONFIG.gameMaxLives:null,streak:0,alive:true,
+    shieldActive:false,shieldUntil:0,frozen:false,loginAt:MY_LOGIN_AT,
+    finished:false,kicked:false,score:0,total:QUESTIONS.length,answers:{},
+    restoredAt:null,kickedAt:null,allowRejoin:null,rejoinAt:null,note:''
+  });
+  return myStudentId;
+}
+async function fbRemoveStudent(id){try{await sessionRef(`students/${id}`).remove();}catch(e){}}
+async function fbUpdateAnswer(qIdx,ok,extraFields={}){
+  if(!myStudentId)return;
+  try{
+    const updates={ [`answers/${qIdx}`]: ok?1:0, ...extraFields };
+    await sessionRef(`students/${myStudentId}`).update(updates);
+  }catch(e){}
+}
+async function fbUpdateStudentProgress(extraFields={}){
+  if(!myStudentId)return;
+  try{ await sessionRef(`students/${myStudentId}`).update(extraFields); }catch(e){}
+}
+async function fbMarkFinished(s,t,note,extraFields={}){
+  if(!myStudentId)return;
+  const __finishedAt = quizFinishedAt || Date.now();
+  const __durationMs = quizStartedAt ? Math.max(0, __finishedAt - quizStartedAt) : 0;
+  try{
+    await sessionRef(`students/${myStudentId}`).update({
+      finished:true,score:s,total:t,
+      finishedAt:__finishedAt,
+      startedAt:quizStartedAt||null,
+      durationMs:__durationMs,
+      note:note||'',...extraFields
+    });
+  }catch(e){}
+}
+function cleanupListeners(){
+  activeListeners.forEach(f=>{try{f();}catch(e){}});
+  activeListeners=[];quizControlBound=false;
+  if(battleStatusInterval){clearInterval(battleStatusInterval);battleStatusInterval=null;}
+}
+
+const LABELS=['A','B','C','D'];let current=0,score=0,answered=false;let order=[],userAnswers=[],examMode=false;let timerInterval=null,timeLeft=0,totalQuestionTime=0;let currentQ=null;
+
+function getQuestionTime(q){
+  if(battleMode)return CONFIG.battleTimePerQuestion;
+  if(gameMode){const len=(q.q||'').length;return len>120?CONFIG.gameTimePerQuestion+10:CONFIG.gameTimePerQuestion;}
+  if(q.t&&q.t>0)return Math.max(CONFIG.minTimePerQuestion,q.t);
+  if(CONFIG.timePerQuestion>0)return CONFIG.timePerQuestion;
+  const l=(q.q||'').length+(q.o||[]).reduce((s,o)=>s+(o||'').length,0);
+  return Math.min(CONFIG.minTimePerQuestion+Math.max(0,Math.ceil((l-80)/20)),CONFIG.maxTimePerQuestion);
+}
+
+let audioCtx=null;function initAudio(){if(!audioCtx){try{audioCtx=new (window.AudioContext||window.webkitAudioContext)();}catch(e){audioCtx=null;}}}
+function playTone(f,d,ty='sine',v=.15){if(!CONFIG.soundEnabled||!audioCtx)return;const o=audioCtx.createOscillator();const g=audioCtx.createGain();o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(v,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+d);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+d);}
+function soundCorrect(){initAudio();playTone(660,.12);setTimeout(()=>playTone(880,.18),110);}
+function soundCombo(st){initAudio();const base=600+(Math.min(st,6)*80);playTone(base,.1);setTimeout(()=>playTone(base*1.25,.15),90);}
+function soundAttack(){initAudio();playTone(440,.08,'square',.14);setTimeout(()=>playTone(880,.14,'sawtooth',.16),70);}
+function soundShieldUp(){initAudio();playTone(523,.1,'triangle',.16);setTimeout(()=>playTone(659,.1,'triangle',.16),90);setTimeout(()=>playTone(784,.16,'triangle',.18),180);}
+function soundReflect(){initAudio();playTone(880,.1,'square',.17);setTimeout(()=>playTone(1174,.16,'triangle',.18),90);}
+function soundHit(){initAudio();playTone(180,.22,'sawtooth',.18);setTimeout(()=>playTone(120,.25,'sawtooth',.18),120);}
+function soundFreeze(){initAudio();playTone(520,.12,'triangle',.16);setTimeout(()=>playTone(780,.18,'triangle',.16),110);}
+function soundWrong(){initAudio();playTone(220,.25,'sawtooth',.12);}
+function soundGameOver(){initAudio();playTone(300,.18,'sawtooth',.15);setTimeout(()=>playTone(240,.18,'sawtooth',.15),180);setTimeout(()=>playTone(180,.35,'sawtooth',.15),360);}
+function soundTick(){if(!CONFIG.soundEnabled||!audioCtx)return;playTone(1000,.05,'square',.05);}
+function soundCountdownBeep(){initAudio();playTone(520,.15,'sine',.18);}
+function soundCountdownGo(){initAudio();playTone(660,.1);setTimeout(()=>playTone(880,.12),90);setTimeout(()=>playTone(1100,.2),180);}
+
+function shuffle(a){const x=[...a];for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]];}return x;}
+function showScreen(id){['menu-screen','quiz-screen','result-screen','lb-screen','waiting-screen','teacher-screen'].forEach(s=>{const el=document.getElementById(s);if(el){el.classList.add('hidden');el.classList.remove('show');}});const t=document.getElementById(id);if(t){t.classList.remove('hidden');if(id==='result-screen')t.classList.add('show');}}
+function fmtTime(ts){if(!ts)return '-';const d=new Date(ts);return `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}:${String(d.getSeconds()).padStart(2,'0')}`;}
+function escapeHtml(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function showToast(m,dur=4000){let t=document.getElementById('toast-notification');if(!t){t=document.createElement('div');t.id='toast-notification';document.body.appendChild(t);}t.textContent=m;t.style.opacity='1';clearTimeout(t._timer);t._timer=setTimeout(()=>{t.style.opacity='0';},dur);}
+
+function formatFinishInfo(startedAt, finishedAt){
+  if(!startedAt || !finishedAt) return null;
+  if(finishedAt < startedAt) return null;
+  const date = new Date(finishedAt);
+  const jam = `${String(date.getHours()).padStart(2,'0')}:${String(date.getMinutes()).padStart(2,'0')}:${String(date.getSeconds()).padStart(2,'0')}`;
+  const jamShort = `${String(date.getHours()).padStart(2,'0')}:${String(date.getMinutes()).padStart(2,'0')}`;
+  const totalSec = Math.floor((finishedAt - startedAt) / 1000);
+  const hrs = Math.floor(totalSec/3600);
+  const mins = Math.floor((totalSec%3600)/60);
+  const secs = totalSec%60;
+  let durStr, durShort;
+  if(hrs > 0){durStr = `${hrs} jam ${mins} menit ${secs} detik`;durShort = `${hrs}j ${mins}m`;}
+  else if(mins > 0){durStr = `${mins} menit ${secs} detik`;durShort = `${mins}m ${secs}d`;}
+  else{durStr = `${secs} detik`;durShort = `${secs}d`;}
+  return { jam, jamShort, durStr, durShort };
+}
+
+const RESUME_KEY='test_kanji_irodori_2_resume_v1';
+function saveQuizState(){
+  if(!studentName || !studentClass) return;
+  if(resultShown) return;
+  try{
+    const state={
+      v:1, ts:Date.now(),
+      studentName, studentClass,
+      session:CURRENT_SESSION,
+      examId:CURRENT_EXAM.id,
+      examNama:CURRENT_EXAM.nama,
+      mode: battleMode ? 'battle' : (gameMode ? 'game' : (examMode ? 'exam' : 'latihan')),
+      current, score,
+      order: [...order],
+      userAnswers: [...userAnswers],
+      gameLives, gameStreak, gameMaxStreak, gamePoints,
+      battlePoints, battleAmmo, battleKills,
+      pendingResult,
+      quizStartedAt
+    };
+    localStorage.setItem(RESUME_KEY, JSON.stringify(state));
+  }catch(e){}
+}
+function clearQuizState(){try{ localStorage.removeItem(RESUME_KEY); }catch(e){}}
+function loadQuizState(){
+  try{
+    const raw = localStorage.getItem(RESUME_KEY);
+    if(!raw) return null;
+    const state = JSON.parse(raw);
+    if(!state || state.v !== 1) return null;
+    if(state.session !== CURRENT_SESSION) return null;
+    if(state.examId !== CURRENT_EXAM.id) return null;
+    if(Date.now() - state.ts > 6*60*60*1000) return null;
+    if(!Array.isArray(state.order) || state.order.length === 0) return null;
+    if(typeof state.current !== 'number' || state.current < 0 || state.current >= state.order.length) return null;
+    return state;
+  }catch(e){ return null; }
+}
+function tryResumeQuiz(){
+  const state = loadQuizState();
+  if(!state || QUESTIONS.length === 0) return false;
+  studentName = state.studentName; studentClass = state.studentClass;
+  current = state.current; score = state.score || 0;
+  order = state.order; userAnswers = state.userAnswers || [];
+  pendingResult = state.pendingResult || null;
+  gameMode = state.mode === 'game'; battleMode = state.mode === 'battle'; examMode = state.mode === 'exam';
+  gameLives = state.gameLives || CONFIG.gameMaxLives; gameStreak = state.gameStreak || 0;
+  gameMaxStreak = state.gameMaxStreak || 0; gamePoints = state.gamePoints || 0;
+  battlePoints = state.battlePoints || CONFIG.battleStartPoints; battleAmmo = state.battleAmmo || 0; battleKills = state.battleKills || 0;
+  quizStartedAt = state.quizStartedAt || Date.now(); quizFinishedAt = 0;
+  recentIncomingHits = 0; freezeUntilTs = 0; shieldUntilTs = 0;
+  quizEnded = false; resultShown = false;
+  try{ document.getElementById('student-name').value = studentName; document.getElementById('student-class').value = studentClass; }catch(e){}
+  if(battleMode || gameMode){
+    myStudentId = makeStudentId(studentName, studentClass);
+    try{ bindSessionStudentsRankListener(); }catch(e){}
+    if(battleMode){ myStudentId = makeStudentId(studentName, studentClass); try{ bindBattleListeners(); }catch(e){} }
+  }
+  showScreen('quiz-screen');
+  try{ updateGameHUD(false); updateBattleHUD(); updateLiveRankUI(); }catch(e){}
+  renderQuestion();
+  showToast(`🔄 Melanjutkan sesi sebelumnya — Soal ${current+1}/${order.length}`, 3500);
+  return true;
+}
+
+function isFrozenNow(){return Date.now() < freezeUntilTs;}
+function getRemainingFreezeSec(){return Math.max(0, Math.ceil((freezeUntilTs - Date.now()) / 1000));}
+function isShieldActiveNow(){return Date.now() < shieldUntilTs;}
+function getRemainingShieldSec(){return Math.max(0, Math.ceil((shieldUntilTs - Date.now()) / 1000));}
+
+function getSortedPointStandings(studentsObj, filterModeKey=null){
+  const list=Object.entries(studentsObj||{}).map(([id,s])=>{
+    const ans=s.answers||{};let c=0,w=0;
+    for(let i=0;i<QUESTIONS.length;i++){if(ans[i]===1)c++;else if(ans[i]===0)w++;}
+    const modeKey=s.modeKey||(String(s.mode||'').toLowerCase().includes('serang')?'battle':(String(s.mode||'').toLowerCase().includes('game')?'game':'exam'));
+    const pts=typeof s.points==='number'?s.points:0;
+    return {id,...s,modeKey,points:pts,correctCount:c,wrongCount:w};
+  }).filter(s=>!s.kicked && (!filterModeKey || s.modeKey===filterModeKey));
+  list.sort((a,b)=>(b.points-a.points) || (b.correctCount-a.correctCount) || ((a.loginAt||0)-(b.loginAt||0)));
+  return list;
+}
+
+let __lastRankUpdate=0, __rankUpdateTimer=null;
+function updateLiveRankUI(){
+  const box=document.getElementById('live-rank-box');
+  if(!gameMode && !battleMode){if(box)box.classList.remove('show');return;}
+  if(box)box.classList.add('show');
+  const __now=Date.now();
+  if(__now-__lastRankUpdate<1200){if(!__rankUpdateTimer){__rankUpdateTimer=setTimeout(()=>{__rankUpdateTimer=null;updateLiveRankUI();},1200-(__now-__lastRankUpdate));}return;}
+  __lastRankUpdate=__now;
+  const currentModeKey=battleMode?'battle':'game';
+  const merged={...latestSessionStudents};
+  if(myStudentId){
+    merged[myStudentId]={...(merged[myStudentId]||{}),nama:studentName,kelas:studentClass,modeKey:currentModeKey,
+      points:battleMode?battlePoints:gamePoints,shieldActive:battleMode?isShieldActiveNow():false,
+      shieldUntil:battleMode?shieldUntilTs:0,alive:battleMode?(battlePoints>CONFIG.battleKoPoints):(gameLives>0),
+      finished:resultShown||quizEnded};
+  }
+  const ranked=getSortedPointStandings(merged,currentModeKey);
+  const myIndex=ranked.findIndex(x=>x.id===myStudentId);
+  const pill=document.getElementById('my-rank-pill');
+  if(pill)pill.textContent=`Posisi Kamu: #${myIndex>=0?myIndex+1:1} / ${Math.max(1,ranked.length)}`;
+  const strip=document.getElementById('live-rank-strip');
+  if(strip){
+    let displayList=ranked.slice(0,10);
+    if(displayList.findIndex(x=>x.id===myStudentId)===-1){const myEntry=ranked.find(x=>x.id===myStudentId);if(myEntry)displayList=[...displayList,myEntry];}
+    strip.innerHTML=displayList.map((p)=>{
+      const idx=ranked.findIndex(x=>x.id===p.id);
+      const medal=idx===0?'🥇':(idx===1?'🥈':(idx===2?'🥉':`#${idx+1}`));
+      const isMe=p.id===myStudentId;
+      const isOut=(currentModeKey==='battle' && p.points<=CONFIG.battleKoPoints) || (currentModeKey==='game' && p.alive===false);
+      const showMyShield=(isMe && currentModeKey==='battle' && isShieldActiveNow());
+      return `<div class="rank-chip ${isMe?'me':''} ${isOut?'out':''}"><span>${medal}</span><span>${escapeHtml(p.nama)}</span><strong>${p.points} ⭐</strong>${showMyShield?'<span title="Perisai Kamu Aktif">🛡️</span>':''}</div>`;
+    }).join('');
+  }
+  if(resultShown){renderResultStandings(ranked);}
+}
+
+function renderResultStandings(rankedList){
+  const card=document.getElementById('result-standings-card');
+  const container=document.getElementById('result-standings-list');
+  if(!card||!container)return;
+  if((!gameMode && !battleMode) || !rankedList || !rankedList.length){card.classList.add('hidden');return;}
+  card.classList.remove('hidden');
+  let html='<table class="lb-table"><thead><tr><th>Posisi</th><th>Nama</th><th>Kelas</th><th>Perolehan Poin</th><th>Benar</th><th>Status</th></tr></thead><tbody>';
+  rankedList.forEach((p,idx)=>{
+    const pos=idx===0?'🥇 #1':(idx===1?'🥈 #2':(idx===2?'🥉 #3':`#${idx+1}`));
+    const isMe=p.id===myStudentId;
+    html+=`<tr class="${isMe?'me-row':''}"><td>${pos}</td><td>${escapeHtml(p.nama)}${isMe?' (Kamu)':''}</td><td>${escapeHtml(p.kelas||'-')}</td><td><strong>⭐ ${p.points}</strong></td><td>${p.correctCount}/${QUESTIONS.length}</td><td>${p.finished?'Selesai':'Sedang Main'}</td></tr>`;
+  });
+  html+='</tbody></table>';
+  container.innerHTML=html;
+}
+
+function updateGameHUD(popCombo=false){
+  const hud=document.getElementById('game-hud');
+  if(!gameMode){hud.classList.remove('show');return;}
+  hud.classList.add('show');
+  const full=Math.max(0,gameLives);
+  document.getElementById('game-lives').textContent='❤️'.repeat(full)+'🖤'.repeat(Math.max(0,CONFIG.gameMaxLives-full));
+  const cb=document.getElementById('game-combo');
+  cb.textContent=`🔥 Combo x${Math.max(1,gameStreak)}`;
+  if(popCombo){cb.classList.add('pop');setTimeout(()=>cb.classList.remove('pop'),250);}
+  document.getElementById('game-points').textContent=`⭐ ${gamePoints} Poin`;
+  updateLiveRankUI();
+}
+
+function canAffordAttack(){return battleAmmo>0 || battlePoints>=CONFIG.battleAttackPointCost;}
+function canAffordShield(){return battleAmmo>0 || battlePoints>=CONFIG.battleShieldPointCost;}
+function getShieldCostText(){return battleAmmo>0?'1 ⚡':`${CONFIG.battleShieldPointCost} ⭐`;}
+
+function updateBattleHUD(){
+  const hud=document.getElementById('battle-hud');
+  if(!battleMode){hud.classList.remove('show');return;}
+  hud.classList.add('show');
+  const ptsEl=document.getElementById('battle-points');
+  ptsEl.textContent=`⭐ ${battlePoints} Poin`; ptsEl.classList.toggle('negative',battlePoints<0);
+  document.getElementById('battle-ammo').textContent=`⚡ ${battleAmmo} Serangan`;
+  document.getElementById('battle-ko-info').textContent=`Batas KO: ${CONFIG.battleKoPoints} Poin`;
+  const span=Math.abs(CONFIG.battleKoPoints)*2;
+  const clamped=Math.max(CONFIG.battleKoPoints,Math.min(Math.abs(CONFIG.battleKoPoints),battlePoints));
+  const pct=Math.max(0,Math.min(100,Math.round(((clamped-CONFIG.battleKoPoints)/span)*100)));
+  const fill=document.getElementById('battle-points-fill');
+  fill.style.width=`${pct}%`; fill.classList.toggle('danger-zone',battlePoints<0);
+  const remShield=getRemainingShieldSec();
+  const shieldPill=document.getElementById('battle-shield-pill');
+  const shieldBanner=document.getElementById('shield-banner');
+  const shieldBtn=document.getElementById('activate-shield-btn');
+  const durLabel=document.getElementById('shield-dur-label');
+  if(durLabel)durLabel.textContent=String(CONFIG.battleShieldDurationSec);
+  if(remShield>0){
+    shieldPill.textContent=`🛡️ PERISAI ${remShield}s`; shieldPill.classList.add('active'); shieldBanner.classList.add('show');
+    if(shieldBtn){shieldBtn.disabled=true;shieldBtn.textContent=`🛡️ Perisai Aktif (${remShield}s)`;}
+  }else{
+    shieldPill.classList.remove('active'); shieldBanner.classList.remove('show');
+    if(shieldBtn){shieldBtn.disabled=!canAffordShield()||quizEnded||resultShown;shieldBtn.textContent=`🛡️ Aktifkan Perisai (${getShieldCostText()})`;}
+  }
+  const remFreeze=getRemainingFreezeSec();
+  const freezePill=document.getElementById('battle-freeze-pill');
+  const freezeBanner=document.getElementById('freeze-banner');
+  if(remFreeze>0){freezePill.textContent=`❄️ FREEZE ${remFreeze}s`;freezePill.classList.add('active');freezeBanner.classList.add('show');}
+  else{freezePill.classList.remove('active');freezeBanner.classList.remove('show');}
+  renderRivalsList(latestBattlePlayers);
+  updateLiveRankUI();
+}
+
+async function activateShieldMode(){
+  if(!battleMode||!myStudentId||quizEnded||resultShown)return;
+  if(isShieldActiveNow())return showToast('🛡️ Perisai kamu sudah aktif!',2000);
+  if(!canAffordShield())return showToast(`⚠️ Poin/Serangan belum cukup! Butuh 1 ⚡ atau ${CONFIG.battleShieldPointCost} ⭐.`,2500);
+  let used='';
+  if(battleAmmo>0){battleAmmo--;used='1 ⚡ Serangan';}
+  else{battlePoints-=CONFIG.battleShieldPointCost;used=`${CONFIG.battleShieldPointCost} ⭐ Poin`;}
+  shieldUntilTs=Date.now()+(CONFIG.battleShieldDurationSec*1000);
+  soundShieldUp(); updateBattleHUD(); saveQuizState(); await syncBattleState(false);
+  showToast(`🛡️ Perisai rahasia aktif ${CONFIG.battleShieldDurationSec} detik (${used})!`,3500);
+}
+
+function startBattleStatusTicker(){
+  if(battleStatusInterval)clearInterval(battleStatusInterval);
+  battleStatusInterval=setInterval(()=>{
+    if(!battleMode||quizEnded||resultShown)return;
+    let changed=false;
+    const remFreeze=getRemainingFreezeSec();
+    if(remFreeze===0 && freezeUntilTs>0){freezeUntilTs=0;recentIncomingHits=0;changed=true;showToast('🔓 Mode Freeze selesai.',2500);}
+    const remShield=getRemainingShieldSec();
+    if(remShield===0 && shieldUntilTs>0){shieldUntilTs=0;changed=true;showToast('🛡️ Durasi perisai bertahan telah habis.',2500);}
+    if(remShield>0 || remFreeze>0 || changed){updateBattleHUD();if(changed)syncBattleState(false);}
+  },1000);
+}
+
+async function activateFreezeShield(){
+  freezeUntilTs=Date.now()+(CONFIG.battleFreezeDurationSec*1000); recentIncomingHits=0;
+  soundFreeze(); updateBattleHUD(); saveQuizState(); await syncBattleState(false);
+  showToast(`❄️ Mode Freeze aktif ${CONFIG.battleFreezeDurationSec} detik!`,4000);
+}
+
+let __lastRivalsRender=0, __rivalsRenderTimer=null;
+function renderRivalsList(playersObj){
+  const list=document.getElementById('rivals-list');
+  if(!list)return;
+  const __now=Date.now();
+  if(__now-__lastRivalsRender<1500){if(!__rivalsRenderTimer){__rivalsRenderTimer=setTimeout(()=>{__rivalsRenderTimer=null;renderRivalsList(latestBattlePlayers);},1500-(__now-__lastRivalsRender));}return;}
+  __lastRivalsRender=__now;
+  const mergedMap={};
+  Object.entries(latestSessionStudents||{}).forEach(([id,s])=>{
+    if(s && s.modeKey==='battle'){mergedMap[id]={nama:s.nama,kelas:s.kelas,points:typeof s.points==='number'?s.points:0,alive:s.alive!==false && !s.finished && !s.kicked && (typeof s.points!=='number' || s.points>CONFIG.battleKoPoints),finished:!!s.finished,freezeUntil:typeof s.freezeUntil==='number'?s.freezeUntil:0};}
+  });
+  Object.entries(playersObj||{}).forEach(([id,p])=>{
+    if(p){const prev=mergedMap[id]||{};mergedMap[id]={...prev,nama:prev.nama||p.nama,kelas:prev.kelas||p.kelas,points:typeof prev.points==='number'?prev.points:(typeof p.points==='number'?p.points:0),alive:prev.alive!==undefined?prev.alive:(p.alive!==undefined?p.alive:true),finished:prev.finished!==undefined?prev.finished:!!p.finished,freezeUntil:typeof prev.freezeUntil==='number'?prev.freezeUntil:(typeof p.freezeUntil==='number'?p.freezeUntil:0)};}
+  });
+  const entries=Object.entries(mergedMap).filter(([id,p])=>id!==myStudentId && p && p.alive && !p.finished);
+  if(!entries.length){list.innerHTML='<div style="font-size:.8em;color:#c7d2fe;">Belum ada lawan aktif lain di sesi ini.</div>';return;}
+  const affordable=canAffordAttack();
+  list.innerHTML=entries.map(([id,p])=>{
+    const costLabel=battleAmmo>0?'1 ⚡':'100 ⭐';
+    const targetFrozen=p.freezeUntil && p.freezeUntil > Date.now();
+    const statusTags=targetFrozen?` • <span style="color:#67e8f9;">❄️ FREEZE (${Math.ceil((p.freezeUntil-Date.now())/1000)}s)</span>`:'';
+    return `<div class="rival-item"><div class="rival-meta"><strong>${escapeHtml(p.nama)} <small style="color:#c7d2fe;">(${escapeHtml(p.kelas||'')})</small></strong><span class="rival-sub">⭐ ${p.points||0} Poin (KO ${CONFIG.battleKoPoints})${statusTags}</span></div><div class="rival-actions"><button class="atk-btn atk-pts" data-target="${id}" data-type="points" ${!affordable||quizEnded||resultShown||targetFrozen?'disabled':''}>🗡️ -${CONFIG.battleDamagePoints} Poin (${costLabel})</button><button class="atk-btn atk-time" data-target="${id}" data-type="time" ${!affordable||quizEnded||resultShown||targetFrozen?'disabled':''}>❄️ -${CONFIG.battleTimeCut}s (${costLabel})</button></div></div>`;
+  }).join('');
+  list.querySelectorAll('.atk-btn').forEach(btn=>{btn.onclick=()=>launchAttack(btn.dataset.target,btn.dataset.type);});
+}
+
+async function syncBattleState(finishedFlag=false){
+  if(!battleMode||!myStudentId)return;
+  const isKo=battlePoints<=CONFIG.battleKoPoints;
+  const isFrozen=isFrozenNow();
+  const isShielded=isShieldActiveNow();
+  const activeShieldTs=isShielded?shieldUntilTs:0;
+  try{
+    await sessionRef(`battle/${myStudentId}`).update({nama:studentName,kelas:studentClass,points:battlePoints,ammo:battleAmmo,kills:battleKills,freezeUntil:isFrozen?freezeUntilTs:0,shieldUntil:activeShieldTs,shieldActive:isShielded,alive:!isKo && !finishedFlag,finished:finishedFlag || isKo,updatedAt:Date.now()});
+    await fbUpdateStudentProgress({points:battlePoints,ammo:battleAmmo,alive:!isKo && !finishedFlag,frozen:isFrozen,freezeUntil:isFrozen?freezeUntilTs:0,shieldUntil:activeShieldTs,shieldActive:isShielded});
+  }catch(e){}
+}
+
+async function spendAttackResource(){
+  if(battleAmmo>0){battleAmmo--;return '1 ⚡ Serangan';}
+  if(battlePoints>=CONFIG.battleAttackPointCost){battlePoints-=CONFIG.battleAttackPointCost;return `${CONFIG.battleAttackPointCost} ⭐ Poin`;}
+  return null;
+}
+
+async function launchAttack(targetId,type){
+  if(!battleMode||!myStudentId||quizEnded||resultShown)return;
+  const target=latestBattlePlayers[targetId] || latestSessionStudents[targetId];
+  if(!target || target.alive===false || target.finished)return showToast('⚠️ Lawan sudah tidak aktif.',2500);
+  if(target.freezeUntil && target.freezeUntil>Date.now()){return showToast(`❄️ ${target.nama} sedang dalam Mode Freeze!`,2500);}
+  const used=await spendAttackResource();
+  if(!used)return showToast('⚠️ Poin/Serangan belum cukup!',2500);
+  const attackId='atk_'+Date.now()+'_'+Math.random().toString(36).substring(2,6);
+  try{
+    await sessionRef(`battleAttacks/${targetId}/${attackId}`).set({fromId:myStudentId,fromName:studentName,type,damagePoints:type==='points'?CONFIG.battleDamagePoints:0,cutTime:type==='time'?CONFIG.battleTimeCut:0,createdAt:Date.now()});
+    battleKills++; soundAttack(); updateBattleHUD(); saveQuizState(); await syncBattleState(false);
+    showToast(type==='points'?`🗡️ Menyerang ${target.nama} (-${CONFIG.battleDamagePoints} Poin)!`:`❄️ Memotong waktu ${target.nama} (-${CONFIG.battleTimeCut}s)!`,2500);
+  }catch(e){showToast('❌ Gagal mengirim serangan.',2500);}
+}
+
+function bindSessionStudentsRankListener(){
+  const sr=sessionRef('students');
+  const cb=sr.on('value',snap=>{latestSessionStudents=snap.val()||{};updateLiveRankUI();if(battleMode)renderRivalsList(latestBattlePlayers);});
+  activeListeners.push(()=>sr.off('value',cb));
+}
+
+function bindBattleListeners(){
+  if(!battleMode||!myStudentId)return;
+  startBattleStatusTicker();
+  const br=sessionRef('battle');
+  const c1=br.on('value',snap=>{latestBattlePlayers=snap.val()||{};renderRivalsList(latestBattlePlayers);});
+  activeListeners.push(()=>br.off('value',c1));
+
+  const rr=sessionRef(`battleReflected/${myStudentId}`);
+  const c3=rr.on('child_added',async snap=>{
+    const refAtk=snap.val();
+    if(!refAtk||quizEnded||resultShown)return;
+    try{await snap.ref.remove();}catch(e){}
+    const reflectDmg=refAtk.reflectPoints||CONFIG.battleReflectDamagePoints;
+    battlePoints-=reflectDmg;
+    triggerShake();soundReflect();triggerBonusFloat(`↩️ -${reflectDmg} ⭐`,false);
+    showToast(`⚠️ GAGAL MENYERANG! Perisai ${refAtk.byName} memantulkan serangan (-${reflectDmg} ⭐).`,4500);
+    updateBattleHUD();saveQuizState();
+    if(battlePoints<=CONFIG.battleKoPoints){await syncBattleState(true);forceEndQuiz(`KO — Gagal menyerang karena perisai ${refAtk.byName}`);}
+    else{await syncBattleState(false);}
+  });
+  activeListeners.push(()=>rr.off('child_added',c3));
+
+  const ar=sessionRef(`battleAttacks/${myStudentId}`);
+  const c2=ar.on('child_added',async snap=>{
+    const atk=snap.val();
+    if(!atk||quizEnded||resultShown)return;
+    try{await snap.ref.remove();}catch(e){}
+    if(isShieldActiveNow()){
+      soundReflect();triggerBonusFloat('🛡️ PANTUL!',true);
+      const reflectId='ref_'+Date.now()+'_'+Math.random().toString(36).substring(2,6);
+      if(atk.fromId){try{await sessionRef(`battleReflected/${atk.fromId}/${reflectId}`).set({byId:myStudentId,byName:studentName,reflectPoints:CONFIG.battleReflectDamagePoints,originalType:atk.type||'points',createdAt:Date.now()});}catch(e){}}
+      showToast(`🛡️ PERISAI MEMANTULKAN SERANGAN ${atk.fromName}!`,3800);
+      updateBattleHUD();return;
+    }
+    if(isFrozenNow()){showToast(`🛡️ Serangan ${atk.fromName} ditangkis Mode Freeze!`,2200);return;}
+    recentIncomingHits++;
+    if(atk.type==='points'){
+      const dmg=atk.damagePoints||CONFIG.battleDamagePoints;
+      battlePoints-=dmg;triggerShake();soundHit();triggerBonusFloat(`-${dmg} ⭐`,false);
+      showToast(`💥 Diserang ${atk.fromName}! Poin berkurang ${dmg}.`,3000);
+      updateBattleHUD();saveQuizState();
+      if(battlePoints<=CONFIG.battleKoPoints){await syncBattleState(true);if(pendingResult)return;forceEndQuiz(`KO — Poin mencapai ${battlePoints}`);return;}
+      if(recentIncomingHits>=CONFIG.battleHitsBeforeFreeze){await activateFreezeShield();}else{await syncBattleState(false);}
+    }else if(atk.type==='time'){
+      const cut=atk.cutTime||CONFIG.battleTimeCut;
+      if(!answered && timeLeft>1){timeLeft=Math.max(1,timeLeft-cut);updateTimerDisplay();}
+      triggerShake();soundHit();triggerBonusFloat(`-${cut}s!`,false);
+      showToast(`❄️ ${atk.fromName} memotong waktumu -${cut} detik!`,3000);
+      if(recentIncomingHits>=CONFIG.battleHitsBeforeFreeze){await activateFreezeShield();}
+    }
+  });
+  activeListeners.push(()=>ar.off('child_added',c2));
+}
+
+function triggerBonusFloat(text,isPositive=true){const el=document.getElementById('bonus-float');el.textContent=text;el.style.color=isPositive?'#28a745':'#dc3545';el.classList.remove('animate');void el.offsetWidth;el.classList.add('animate');}
+function triggerShake(){const c=document.getElementById('main-container');c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake');}
+
+let __teacherRenderTimer=null, __waitingRenderTimer=null;
+function scheduleTeacherRender(){if(__teacherRenderTimer)return;__teacherRenderTimer=setTimeout(()=>{__teacherRenderTimer=null;const el=document.getElementById('teacher-list');if(el)renderStudentRows(LAST_TEACHER_STUDENTS,el,true);},700);}
+function scheduleWaitingRender(data){if(__waitingRenderTimer)return;__waitingRenderTimer=setTimeout(()=>{__waitingRenderTimer=null;const el=document.getElementById('waiting-list');if(el)renderStudentRows(data,el,false);},700);}
+
+function renderStudentRows(obj,target,withKick){
+  const entries=Object.entries(obj||{});
+  if(!entries.length){target.innerHTML='<p class="lb-empty">Belum ada siswa yang login.</p>';return;}
+  entries.sort((a,b)=>{
+    const pa=typeof a[1].points==='number'?a[1].points:0;const pb=typeof b[1].points==='number'?b[1].points:0;
+    if(pb!==pa)return pb-pa;
+    const ca=Object.values(a[1].answers||{}).filter(v=>v===1).length;const cb=Object.values(b[1].answers||{}).filter(v=>v===1).length;
+    if(cb!==ca)return cb-ca;
+    return (a[1].loginAt||0)-(b[1].loginAt||0);
+  });
+  let html='';
+  entries.forEach(([id,s],idx)=>{
+    const ans=s.answers||{};let c=0,w=0;const cells=[];
+    for(let i=0;i<QUESTIONS.length;i++){if(ans[i]===1){cells.push('<span class="pcell correct"></span>');c++;}else if(ans[i]===0){cells.push('<span class="pcell wrong"></span>');w++;}else cells.push('<span class="pcell"></span>');}
+    const pts=typeof s.points==='number'?s.points:0;
+    const isGameOrBattle=(s.modeKey==='game'||s.modeKey==='battle'||String(s.mode||'').toLowerCase().includes('game')||String(s.mode||'').toLowerCase().includes('serang'));
+    const rankClass=idx===0?'top1':(idx===1?'top2':(idx===2?'top3':''));
+    const rankText=idx===0?'🥇 #1':(idx===1?'🥈 #2':(idx===2?'🥉 #3':`#${idx+1}`));
+    let row='student-row',badge='<span class="badge-status waiting">Menunggu</span>';
+    if(s.kicked){row+=' kicked';badge='<span class="badge-status out">Dikeluarkan</span>';}
+    else if(s.finished){row+=' finished';badge=`<span class="badge-status done">Selesai ${s.score}/${s.total}</span>`;}
+    else if(c+w>0){badge=`<span class="badge-status playing">Mengerjakan ${c+w}/${QUESTIONS.length}</span>`;}
+    else if(TEACHER_STATUS==='started'&&withKick){badge='<span class="badge-status waiting">Menunggu Izin Masuk</span>';}
+    let extraInfo='';
+    if(s.modeKey==='game' && typeof s.lives==='number'){extraInfo+=` &nbsp;|&nbsp; ❤️ ${Math.max(0,s.lives)} &nbsp;|&nbsp; 🔥 x${Math.max(1,s.streak||1)}`;}
+    else if(s.modeKey==='battle'){if(s.frozen || (s.freezeUntil && s.freezeUntil>Date.now()))extraInfo+=` &nbsp;|&nbsp; ❄️ FREEZE`;if(s.alive===false && !s.finished)extraInfo+=` &nbsp;|&nbsp; 💀 KO`;}
+    if(s.finished && s.startedAt && s.finishedAt){const __finInfo=formatFinishInfo(s.startedAt,s.finishedAt);if(__finInfo)extraInfo+=` &nbsp;|&nbsp; 🕐 Selesai <b>${__finInfo.jamShort}</b> • ⏱️ <b>${__finInfo.durShort}</b>`;}
+    let btnHtml='';
+    if(withKick){
+      if(s.kicked){btnHtml=`<button class="restore-btn" data-id="${id}">↩️ BATALKAN KICK</button>`;}
+      else{btnHtml=`<button class="kick-btn" data-id="${id}" ${s.finished?'disabled':''}>🚪 KELUARKAN</button>`;if(TEACHER_STATUS==='started'&&!s.finished&&c+w===0){btnHtml+=` <button class="allow-btn" data-id="${id}">✅ IZINKAN MASUK</button>`;}}
+    }
+    const pointPillHtml=isGameOrBattle?`<span class="points-pill-teacher ${pts<0?'neg':''}">⭐ ${pts} Poin</span>`:'';
+    html+=`<div class="${row}"><span class="rank-badge ${rankClass}">${rankText}</span><div class="student-info"><div><strong>${escapeHtml(s.nama)}</strong> <small style="color:#888;">(${escapeHtml(s.kelas)})</small>${pointPillHtml}${s.mode?`<span class="badge-status waiting">${escapeHtml(s.mode)}</span>`:''}${badge}</div><div class="student-meta">🕐 Login: ${fmtTime(s.loginAt)} &nbsp;|&nbsp; <span>✅ ${c} • ❌ ${w}</span>${extraInfo}</div><div class="progress-strip">${cells.join('')}</div></div>${btnHtml}</div>`;
+  });
+  target.innerHTML=html;
+  if(withKick){
+    target.querySelectorAll('.kick-btn').forEach(b=>{b.onclick=()=>handleKick(b.dataset.id,b);});
+    target.querySelectorAll('.restore-btn').forEach(b=>{b.onclick=()=>handleRestore(b.dataset.id,b);});
+    target.querySelectorAll('.allow-btn').forEach(b=>{b.onclick=()=>handleAllowRejoin(b.dataset.id,b);});
+  }
+}
+
+async function handleKick(id,btn){
+  if(btn.dataset.confirm!=='1'){btn.dataset.confirm='1';btn.textContent='⚠️ YAKIN? KLIK LAGI';btn.style.background='#ff9800';setTimeout(()=>{if(btn.isConnected){btn.dataset.confirm='';btn.textContent='🚪 KELUARKAN';btn.style.background='';}},3000);return;}
+  btn.dataset.confirm='';
+  const row=btn.closest('.student-row');const name=row?row.querySelector('strong').textContent:'siswa';
+  if(!confirm(`Keluarkan "${name}" dari sesi?`))return;
+  btn.disabled=true;btn.textContent='⏳...';
+  try{await sessionRef(`students/${id}/kicked`).set(true);await sessionRef(`kicked/${id}`).set(true);await sessionRef(`students/${id}`).update({kickedAt:Date.now(),allowRejoin:null});}
+  catch(e){alert('Gagal: '+e.message);btn.disabled=false;btn.textContent='🚪 KELUARKAN';}
+}
+async function handleRestore(id,btn){
+  const row=btn.closest('.student-row');const name=row?row.querySelector('strong').textContent:'siswa';
+  if(!confirm(`BATALKAN KICK untuk "${name}"?`))return;
+  btn.disabled=true;btn.textContent='⏳ Memulihkan...';
+  try{await sessionRef(`kicked/${id}`).remove();await sessionRef(`students/${id}`).update({kicked:false,kickedAt:null,restoredAt:Date.now(),finished:false,score:0,points:0,answers:{},allowRejoin:null,note:'DIRestore oleh guru'});showToast(`✅ Kick "${name}" dibatalkan.`,4000);}
+  catch(e){alert('Gagal restore: '+e.message);btn.disabled=false;btn.textContent='↩️ BATALKAN KICK';}
+}
+async function handleAllowRejoin(id,btn){
+  const row=btn.closest('.student-row');const name=row?row.querySelector('strong').textContent:'siswa';
+  if(!confirm(`Izinkan "${name}" masuk sesi sekarang?`))return;
+  btn.disabled=true;btn.textContent='⏳...';
+  try{await sessionRef(`kicked/${id}`).remove();await sessionRef(`students/${id}`).update({allowRejoin:true,rejoinAt:Date.now(),kicked:false,finished:false});showToast(`✅ "${name}" diizinkan masuk sesi.`,3000);}
+  catch(e){alert('Gagal: '+e.message);btn.disabled=false;btn.textContent='✅ IZINKAN MASUK';}
+}
+
+function runCountdown(cb){
+  const ov=document.getElementById('countdown-overlay');const n=document.getElementById('countdown-number');const h=document.getElementById('countdown-hint');
+  ov.classList.add('show');
+  const hintText=battleMode?`TEST KANJI IRODORI 2 — Battle: KO di ${CONFIG.battleKoPoints} Poin! ⚔️🛡️`:(gameMode?'TEST KANJI IRODORI 2 — Siapkan refleks & combo! 🎮':'Bersiap…');
+  const seq=['3','2','1','MULAI!'];let i=0;
+  const tick=()=>{
+    if(i>=seq.length){ov.classList.remove('show');setTimeout(cb,350);return;}
+    const lab=seq[i];n.textContent=lab;n.classList.remove('pop','go');void n.offsetWidth;
+    if(lab==='MULAI!'){n.classList.add('go');soundCountdownGo();h.textContent='頑張って! Semoga berhasil! 🌸';}
+    else{soundCountdownBeep();h.textContent=hintText;}
+    n.classList.add('pop');i++;setTimeout(tick,1000);
+  };
+  tick();
+}
+
+function updateNextButton(){const nextBtn=document.getElementById('next-btn');if(!nextBtn)return;nextBtn.disabled=!answered;nextBtn.textContent=pendingResult?'Lihat Hasil →':((current===order.length-1)?'Lihat Hasil →':'Lanjutkan →');}
+
+function startLatihan(){
+  studentName=document.getElementById('student-name').value.trim();studentClass=document.getElementById('student-class').value.trim();
+  if(!studentName||!studentClass){alert("Mohon isi Nama dan Kelas terlebih dahulu!");return;}
+  if(QUESTIONS.length===0){alert('⚠️ Bank soal masih kosong!');return;}
+  initAudio();clearQuizState();examMode=false;gameMode=false;battleMode=false;wasKicked=false;cleanupListeners();myStudentId=null;launchQuiz();
+}
+
+async function enterTeacherControlledLobby(selectedMode){
+  studentName=document.getElementById('student-name').value.trim();studentClass=document.getElementById('student-class').value.trim();
+  if(!studentName||!studentClass){alert("Mohon isi Nama dan Kelas terlebih dahulu!");return;}
+  if(QUESTIONS.length===0){alert('⚠️ Bank soal masih kosong!');return;}
+  initAudio();clearQuizState();examMode=(selectedMode==='exam');gameMode=(selectedMode==='game');battleMode=(selectedMode==='battle');wasKicked=false;
+  gameLives=CONFIG.gameMaxLives;gameStreak=0;gameMaxStreak=0;gamePoints=0;
+  battlePoints=CONFIG.battleStartPoints;battleAmmo=0;battleKills=0;recentIncomingHits=0;freezeUntilTs=0;shieldUntilTs=0;
+  const modeLabel=getSelectedModeLabel();const modeKey=getSelectedModeKey();
+  try{
+    await fbRegister(studentName,studentClass,modeLabel,modeKey);
+    if(battleMode){await sessionRef(`battleAttacks/${myStudentId}`).remove();await sessionRef(`battleReflected/${myStudentId}`).remove();await syncBattleState(false);}
+  }catch(e){alert('Gagal terhubung ke Firebase: '+e.message);return;}
+  MY_WAIT_START=Date.now();
+  document.getElementById('waiting-title').textContent=`⏳ Ruang Tunggu — ${modeLabel}`;
+  document.getElementById('waiting-name').textContent=studentName;document.getElementById('waiting-class').textContent=studentClass;document.getElementById('waiting-mode').textContent=modeLabel;
+  showScreen('waiting-screen');bindWaitingListeners();
+}
+
+function bindWaitingListeners(){
+  const lr=sessionRef('students');
+  const c1=lr.on('value',snap=>{const d=snap.val()||{};latestSessionStudents=d;document.getElementById('waiting-count').textContent=Object.keys(d).length;scheduleWaitingRender(d);});
+  activeListeners.push(()=>lr.off('value',c1));bindQuizControlListeners(true);
+}
+
+function bindQuizControlListeners(isWaiting){
+  if(quizControlBound)return;quizControlBound=true;
+  const sr=sessionRef('status');
+  const c2=sr.on('value',async snap=>{
+    const st=snap.val();
+    if(st==='started' && isWaiting && !document.getElementById('waiting-screen').classList.contains('hidden')){
+      try{
+        const meSnap=await sessionRef(`students/${myStudentId}`).once('value');const me=meSnap.val()||{};
+        if(me.allowRejoin){await sessionRef(`students/${myStudentId}/allowRejoin`).remove();sr.off('value',c2);quizControlBound=false;bindQuizControlListeners(false);launchQuiz();return;}
+        const startedSnap=await sessionRef('startedAt').once('value');const startedAt=startedSnap.val()||0;
+        if(startedAt && MY_WAIT_START && startedAt < MY_WAIT_START - 2000){
+          if(!MY_SEEN_STARTED_AT || MY_SEEN_STARTED_AT!==startedAt){MY_SEEN_STARTED_AT=startedAt;showToast('⏳ Sesi sudah dimulai sebelum kamu login. Tunggu guru klik ✅ IZINKAN MASUK...',5000);}
+          return;
+        }
+      }catch(e){}
+      sr.off('value',c2);quizControlBound=false;bindQuizControlListeners(false);launchQuiz();
+    }else if(st==='ended'){
+      if(!document.getElementById('quiz-screen').classList.contains('hidden'))forceEndQuiz('DIAKHIRI GURU');
+      else if(!document.getElementById('waiting-screen').classList.contains('hidden')){showToast('🛑 Sesi diakhiri oleh guru.',3000);cleanupListeners();setTimeout(()=>showScreen('menu-screen'),2000);}
+    }
+  });
+  activeListeners.push(()=>{try{sr.off('value',c2);}catch(e){}quizControlBound=false;});
+  const kr=sessionRef(`kicked/${myStudentId}`);
+  const c3=kr.on('value',snap=>{if(snap.val()===true)handleKickedByTeacher();});
+  activeListeners.push(()=>{try{kr.off('value',c3);}catch(e){}});
+  const ar=sessionRef(`students/${myStudentId}/allowRejoin`);
+  const c4=ar.on('value',async snap=>{if(snap.val()===true && !document.getElementById('waiting-screen').classList.contains('hidden')){try{await sessionRef(`students/${myStudentId}/allowRejoin`).remove();}catch(e){}sr.off('value',c2);quizControlBound=false;bindQuizControlListeners(false);launchQuiz();}});
+  activeListeners.push(()=>{try{ar.off('value',c4);}catch(e){}});
+}
+
+async function handleKickedByTeacher(){
+  if(wasKicked)return;wasKicked=true;
+  if(!document.getElementById('quiz-screen').classList.contains('hidden')){showToast('⚠️ Guru mengeluarkan Anda.',5000);forceEndQuiz('DIKELUARKAN GURU');setTimeout(()=>{cleanupListeners();showScreen('menu-screen');},3500);}
+  else{cleanupListeners();showScreen('menu-screen');}
+}
+
+function initTeacherPanel(){
+  document.getElementById('teacher-session').textContent=CURRENT_SESSION;showScreen('teacher-screen');
+  const lr=sessionRef('students');const c1=lr.on('value',snap=>{const d=snap.val()||{};LAST_TEACHER_STUDENTS=d;document.getElementById('teacher-count').textContent=Object.keys(d).length;scheduleTeacherRender();});
+  activeListeners.push(()=>lr.off('value',c1));
+  const sr=sessionRef('status');const c2=sr.on('value',snap=>{TEACHER_STATUS=snap.val()||'waiting';updateTeacherStatusUI(TEACHER_STATUS);scheduleTeacherRender();});
+  activeListeners.push(()=>sr.off('value',c2));
+}
+function updateTeacherStatusUI(st){const lbl=document.getElementById('teacher-status');const sb=document.getElementById('teacher-start-btn');const eb=document.getElementById('teacher-end-btn');if(st==='started'){lbl.textContent='STARTED ✅';lbl.style.color='#28a745';sb.disabled=true;sb.textContent='✅ SESI SEDANG BERJALAN';eb.disabled=false;}else if(st==='ended'){lbl.textContent='ENDED 🛑';lbl.style.color='#dc3545';sb.disabled=true;sb.textContent='✅ SESI SUDAH BERAKHIR';eb.disabled=true;}else{lbl.textContent='WAITING ⏳';lbl.style.color='#856404';sb.disabled=false;sb.textContent='▶️ MULAI SESI SEKARANG';eb.disabled=true;}}
+document.getElementById('teacher-start-btn').onclick=async()=>{if(QUESTIONS.length===0){alert('⚠️ Bank soal masih kosong!');return;}if(!confirm('Yakin MEMULAI sesi untuk semua siswa sekarang?'))return;const b=document.getElementById('teacher-start-btn');b.disabled=true;b.textContent='⏳ Memulai…';try{await sessionRef('status').set('started');await sessionRef('startedAt').set(Date.now());await sessionRef('endedAt').remove();await sessionRef('mode').set('GuruControlled');}catch(e){alert('Gagal memulai: '+e.message);b.disabled=false;b.textContent='▶️ MULAI SESI SEKARANG';}};
+document.getElementById('teacher-end-btn').onclick=async()=>{if(!confirm('AKHIRI sesi?'))return;try{await sessionRef('status').set('ended');await sessionRef('endedAt').set(Date.now());showToast('✅ Sesi diakhiri.',3000);}catch(e){alert('Gagal: '+e.message);}};
+document.getElementById('teacher-reset-btn').onclick=async()=>{if(!confirm('Reset sesi?'))return;try{await sessionRef('students').remove();await sessionRef('kicked').remove();await sessionRef('battle').remove();await sessionRef('battleAttacks').remove();await sessionRef('battleReflected').remove();await sessionRef('status').set('waiting');await sessionRef('startedAt').remove();await sessionRef('endedAt').remove();showToast('✅ Sesi di-reset.',3000);}catch(e){alert('Gagal reset: '+e.message);}};
+document.getElementById('teacher-copy-link-btn').onclick=()=>{const u=new URL(window.location.href);u.searchParams.delete('guru');u.searchParams.delete('role');u.searchParams.set('sesi',CURRENT_SESSION);u.searchParams.set('ujian',CURRENT_EXAM.id);u.searchParams.set('nama',CURRENT_EXAM.nama);const l=u.toString();navigator.clipboard.writeText(l).then(()=>alert('✅ Link siswa disalin:\n\n'+l)).catch(()=>prompt('Salin link:',l));};
+
+function launchQuiz(){
+  pendingResult=null;
+  runCountdown(()=>{
+    current=0;score=0;answered=false;userAnswers=[];quizEnded=false;resultShown=false;
+    quizStartedAt=Date.now();quizFinishedAt=0;
+    order=CONFIG.shuffleQuestions?shuffle(QUESTIONS.map((_,i)=>i)):QUESTIONS.map((_,i)=>i);
+    if(gameMode||battleMode)bindSessionStudentsRankListener();
+    updateGameHUD(false);updateBattleHUD();updateLiveRankUI();
+    if(battleMode)bindBattleListeners();
+    showScreen('quiz-screen');renderQuestion();
+  });
+}
+
+function forceEndQuiz(reason,immediate=false){
+  if(quizEnded||resultShown)return;quizEnded=true;clearInterval(timerInterval);answered=true;
+  document.querySelectorAll('.option').forEach(el=>el.classList.add('disabled'));
+  if(battleMode)syncBattleState(true);
+  if(!immediate)showToast('🛑 '+reason+'. Laporan dikirim apa adanya…',3000);
+  while(userAnswers.length<order.length){const qIdx=order[userAnswers.length];userAnswers.push({qIdx,selected:-1,correct:QUESTIONS[qIdx].a,isCorrect:false,timedOut:true});}
+  if(immediate)showResult(reason);else setTimeout(()=>showResult(reason),1200);
+}
+
+function renderQuestion(){
+  answered=false;
+  const qIdx=order[current];let q=QUESTIONS[qIdx];let options=q.o.slice();let correct=q.a;
+  if(CONFIG.shuffleOptions||gameMode||battleMode){const pairs=options.map((opt,i)=>({opt,isCorrect:i===correct}));const sh=shuffle(pairs);options=sh.map(p=>p.opt);correct=sh.findIndex(p=>p.isCorrect);}
+  q={...q,o:options,a:correct};currentQ=q;
+  document.getElementById('question-text').textContent=q.q;
+  document.getElementById('progress-text').textContent=`Soal ${current+1} / ${order.length}`;
+  document.getElementById('score-text').textContent=`Benar: ${score}`;
+  document.getElementById('progress-fill').style.width=`${(current/order.length)*100}%`;
+  const c=document.getElementById('options-container');c.innerHTML='';
+  q.o.forEach((opt,i)=>{const b=document.createElement('button');b.className='option';b.innerHTML=`<span class="label">${LABELS[i]}.</span> <span>${opt}</span>`;b.onclick=()=>selectAnswer(i,q);c.appendChild(b);});
+  const fb=document.getElementById('feedback');fb.className='feedback';fb.innerHTML='';
+  const nextBtn=document.getElementById('next-btn');nextBtn.style.display='block';
+  const answeredEntry=userAnswers.find(ua=>ua.qIdx===qIdx);
+  if(answeredEntry){
+    answered=true;clearInterval(timerInterval);
+    const opts=document.querySelectorAll('.option');
+    opts.forEach((el,i)=>{el.classList.add('disabled');if(i===q.a)el.classList.add('correct');if(i===answeredEntry.selected&&i!==q.a)el.classList.add('wrong');});
+    if(examMode)opts.forEach((el,i)=>{if(i===answeredEntry.selected)el.classList.add('selected');});
+    else{fb.className='feedback show '+(answeredEntry.isCorrect?'correct':'wrong');fb.innerHTML=answeredEntry.isCorrect?`✅ Benar!${q.p?`<small>💡 ${q.p}</small>`:''}`:`❌ Salah. Jawaban benar: <b>${LABELS[q.a]}. ${q.o[q.a]}</b>${q.p?`<small>💡 ${q.p}</small>`:''}`;}
+  }else startTimer(q);
+  updateNextButton();saveQuizState();
+}
+
+function startTimer(q){
+  clearInterval(timerInterval);const el=document.getElementById('timer-display');const tot=getQuestionTime(q);totalQuestionTime=tot;
+  if(tot<=0){el.style.display='none';return;}
+  el.style.display='inline-block';timeLeft=tot;updateTimerDisplay();
+  timerInterval=setInterval(()=>{timeLeft--;updateTimerDisplay();if(timeLeft<=5&&timeLeft>0)soundTick();if(timeLeft<=0){clearInterval(timerInterval);timeOut();}},1000);
+}
+function updateTimerDisplay(){const el=document.getElementById('timer-display');el.textContent=`⏱️ ${timeLeft}s`;el.classList.toggle('warning',timeLeft<=5);}
+
+function timeOut(){
+  if(answered||quizEnded)return;answered=true;const q=currentQ;const qIdx=order[current];
+  userAnswers.push({qIdx,selected:-1,correct:q.a,isCorrect:false,timedOut:true});
+  document.querySelectorAll('.option').forEach((el,i)=>{el.classList.add('disabled');if(i===q.a)el.classList.add('correct');});
+  if(battleMode){battlePoints-=CONFIG.battleTimeoutPenaltyPoints;fbUpdateAnswer(qIdx,false,{points:battlePoints,alive:battlePoints>CONFIG.battleKoPoints});updateBattleHUD();if(battlePoints<=CONFIG.battleKoPoints){syncBattleState(true);pendingResult={reason:`KO — Poin ${battlePoints}`};}triggerShake();soundWrong();}
+  else if(gameMode){gameStreak=0;gameLives--;fbUpdateAnswer(qIdx,false,{points:gamePoints,lives:gameLives,streak:gameStreak,alive:gameLives>0});updateGameHUD(false);if(gameLives<=0)pendingResult={reason:'GAME OVER — Nyawa Habis'};triggerShake();soundWrong();}
+  else{if(examMode)fbUpdateAnswer(qIdx,false);else soundWrong();}
+  if(!examMode){const fb=document.getElementById('feedback');fb.className='feedback show wrong';fb.innerHTML=`⏰ Waktu habis! Jawaban benar: <b>${LABELS[q.a]}. ${q.o[q.a]}</b>${q.p?`<small>💡 ${q.p}</small>`:''}`;}
+  updateNextButton();saveQuizState();
+}
+
+function selectAnswer(sel,q){
+  if(answered||quizEnded)return;answered=true;clearInterval(timerInterval);
+  const qIdx=order[current];const corr=q.a;const opts=document.querySelectorAll('.option');const isCorrect=sel===corr;
+  userAnswers.push({qIdx,selected:sel,correct:corr,isCorrect});
+  if(battleMode){
+    opts.forEach((el,i)=>{el.classList.add('disabled');if(i===corr)el.classList.add('correct');if(i===sel&&i!==corr)el.classList.add('wrong');});
+    if(isCorrect){score++;const earned=60+Math.round((timeLeft/Math.max(1,totalQuestionTime))*40);battlePoints+=earned;battleAmmo++;fbUpdateAnswer(qIdx,true,{points:battlePoints,ammo:battleAmmo,alive:true});soundCorrect();triggerBonusFloat(`+${earned} ⭐ & +1 ⚡`,true);}
+    else{battlePoints-=CONFIG.battleWrongPenaltyPoints;fbUpdateAnswer(qIdx,false,{points:battlePoints,alive:battlePoints>CONFIG.battleKoPoints});triggerShake();soundWrong();if(battlePoints<=CONFIG.battleKoPoints){pendingResult={reason:`KO — Poin ${battlePoints}`};syncBattleState(true);}}
+    updateBattleHUD();
+  }else if(gameMode){
+    opts.forEach((el,i)=>{el.classList.add('disabled');if(i===corr)el.classList.add('correct');if(i===sel&&i!==corr)el.classList.add('wrong');});
+    if(isCorrect){score++;gameStreak++;if(gameStreak>gameMaxStreak)gameMaxStreak=gameStreak;const earned=(100+Math.round((timeLeft/Math.max(1,totalQuestionTime))*50))*gameStreak;gamePoints+=earned;fbUpdateAnswer(qIdx,true,{points:gamePoints,lives:gameLives,streak:gameStreak,alive:true});updateGameHUD(true);soundCombo(gameStreak);triggerBonusFloat(`+${earned} Poin!`,true);}
+    else{gameStreak=0;gameLives--;fbUpdateAnswer(qIdx,false,{points:gamePoints,lives:gameLives,streak:gameStreak,alive:gameLives>0});updateGameHUD(false);triggerShake();soundWrong();if(gameLives<=0)pendingResult={reason:'GAME OVER — Nyawa Habis'};}
+  }else if(examMode){
+    opts.forEach((el,i)=>{el.classList.add('disabled');if(i===sel)el.classList.add('selected');});
+    if(isCorrect)score++;fbUpdateAnswer(qIdx,isCorrect);
+  }else{
+    opts.forEach((el,i)=>{el.classList.add('disabled');if(i===corr)el.classList.add('correct');if(i===sel&&i!==corr)el.classList.add('wrong');});
+    if(isCorrect){score++;soundCorrect();}else soundWrong();
+  }
+  if(!examMode){const fb=document.getElementById('feedback');fb.className='feedback show '+(isCorrect?'correct':'wrong');fb.innerHTML=isCorrect?`✅ Benar!${q.p?`<small>💡 ${q.p}</small>`:''}`:`❌ Salah. Jawaban benar: <b>${LABELS[corr]}. ${q.o[corr]}</b>${q.p?`<small>💡 ${q.p}</small>`:''}`;}
+  document.getElementById('score-text').textContent=`Benar: ${score}`;
+  updateNextButton();saveQuizState();
+}
+
+document.getElementById('next-btn').onclick=()=>{
+  if(quizEnded)return;
+  if(pendingResult){const reason=pendingResult.reason;pendingResult=null;forceEndQuiz(reason,true);return;}
+  current++;
+  if(current>=order.length){if(battleMode)syncBattleState(true);showResult(battleMode?'SELESAI — Semua Soal Dijawab':'');}
+  else renderQuestion();
+};
+
+function showResult(forceNote){
+  if(resultShown)return;resultShown=true;clearInterval(timerInterval);
+  if(battleStatusInterval){clearInterval(battleStatusInterval);battleStatusInterval=null;}
+  quizFinishedAt=Date.now();
+  const __finInfo=formatFinishInfo(quizStartedAt,quizFinishedAt);
+  const __finishBlock=((gameMode||battleMode||examMode)&&__finInfo)?`<div style="margin:14px 0;padding:12px 16px;background:linear-gradient(90deg,#d4edda,#e8f5e9);border-left:4px solid #28a745;border-radius:10px;text-align:left;font-size:.95em;color:#155724;line-height:1.75;">📅 <b>SELESAI MENGERJAKAN</b> JAM <b>${__finInfo.jam}</b><br>⏱️ <b>WAKTU PENGERJAAN</b> <b>${__finInfo.durStr}</b></div>`:'';
+  clearQuizState();showScreen('result-screen');
+  const totalQ=order.length;const pct=totalQ?Math.round((score/totalQ)*100):0;
+  if(battleMode){syncBattleState(true);document.getElementById('result-title').textContent=battlePoints<=CONFIG.battleKoPoints?'💀 KO!':'⚔️ Pertarungan Selesai!';document.getElementById('final-score').textContent=`⭐ ${battlePoints}`;document.getElementById('final-detail').innerHTML=`Benar ${score} dari ${totalQ} soal (${pct}%)<br><small style="color:#999;">Sesi: ${CURRENT_SESSION} | TEST KANJI IRODORI 2</small>${__finishBlock}`;fbMarkFinished(score,totalQ,forceNote||'',{points:battlePoints,alive:battlePoints>CONFIG.battleKoPoints});updateLiveRankUI();}
+  else if(gameMode){document.getElementById('result-title').textContent=gameLives<=0?'💀 Game Over!':'🏆 Stage Clear!';document.getElementById('final-score').textContent=`⭐ ${gamePoints}`;document.getElementById('final-detail').innerHTML=`Benar ${score} dari ${totalQ} soal (${pct}%)<br><small style="color:#999;">Sesi: ${CURRENT_SESSION} | TEST KANJI IRODORI 2</small>${__finishBlock}`;fbMarkFinished(score,totalQ,forceNote||'',{points:gamePoints,lives:Math.max(0,gameLives),alive:gameLives>0});updateLiveRankUI();}
+  else{document.getElementById('result-title').textContent='🎉 Selesai!';document.getElementById('final-score').textContent=`${score} / ${totalQ}`;document.getElementById('final-detail').innerHTML=`${pct}% benar<br><small style="color:#999;">Sesi: ${CURRENT_SESSION} | TEST KANJI IRODORI 2</small>${__finishBlock}`;if(examMode)fbMarkFinished(score,totalQ,forceNote||'');document.getElementById('result-standings-card').classList.add('hidden');}
+  const list=document.getElementById('review-list');list.innerHTML='<h3 style="margin-bottom:10px;color:#333;">Review Jawaban &amp; Penjelasan:</h3>';
+  const wrong=[];
+  userAnswers.forEach((ua,i)=>{const q=QUESTIONS[ua.qIdx];const d=document.createElement('div');d.className='review-item '+(ua.isCorrect?'correct':'wrong');const ya=ua.selected===-1?'<span class="no">(tidak dijawab)</span>':`<span class="${ua.isCorrect?'ok':'no'}">${LABELS[ua.selected]}. ${q.o[ua.selected]}</span>`;if(!ua.isCorrect)wrong.push(i+1);d.innerHTML=`<div class="review-q">${i+1}. ${q.q}</div><div class="review-a">Jawabanmu: ${ya} ${!ua.isCorrect?` | Benar: <span class="ok">${LABELS[ua.correct]}. ${q.o[ua.correct]}</span>`:''}</div>${q.p?`<div class="review-p">💡 ${q.p}</div>`:''}`;list.appendChild(d);});
+  saveToLeaderboard(score,totalQ);
+  sendReportToGoogleSheets(score,totalQ,pct,wrong.join(', '),forceNote);
+  if(!gameMode&&!battleMode)setTimeout(()=>cleanupListeners(),2000);
+}
+
+function sendReportToGoogleSheets(score,total,pct,wrongNumbers,forceNote){
+  const statusEl=document.getElementById('send-status');const retryBtn=document.getElementById('retry-send-btn');
+  if(sendingReport)return;sendingReport=true;if(retryBtn)retryBtn.style.display='none';
+  if(!GOOGLE_SCRIPT_URL||GOOGLE_SCRIPT_URL.includes('URL_HASIL_DEPLOY')){statusEl.innerHTML="⚠️ URL Google Apps Script belum diatur.";statusEl.style.color="red";sendingReport=false;return;}
+  statusEl.textContent="⏳ Mengirim laporan ke Google Sheets dan Email...";statusEl.style.color="#667eea";
+  lastReportPayload={score,total,pct,wrong:wrongNumbers||"Tidak ada",note:forceNote||""};
+  const now=new Date();const modeLabel=battleMode?"Battle":(gameMode?"Game":(examMode?"Ujian":"Latihan"));
+  const __finInfo=formatFinishInfo(quizStartedAt,quizFinishedAt);
+  const __finalCatatan=[forceNote||'',__finInfo?`Selesai jam ${__finInfo.jam} (${__finInfo.durStr})`:''].filter(Boolean).join(' | ');
+  const payload={sesi:CURRENT_SESSION,ujianId:CURRENT_EXAM.id,ujianNama:CURRENT_EXAM.nama,attemptId:'ATT-'+now.getTime()+'-'+Math.random().toString(36).substring(2,6),tanggal:now.toLocaleDateString('id-ID'),waktu:now.toLocaleTimeString('id-ID'),nama:studentName,kelas:studentClass,kategori:"TEST KANJI IRODORI 2 — BUKU IRODORI PINK, KUNING, ORANYE",mode:modeLabel,skor:score,total,persentase:pct,detailSalah:wrongNumbers||"Tidak ada",catatan:__finalCatatan||""};
+  const body=new URLSearchParams();body.append('data',JSON.stringify(payload));
+  const __jitterMs=Math.floor(Math.random()*3000);
+  const __ctrl=new AbortController();const __timeoutId=setTimeout(()=>__ctrl.abort(),25000+__jitterMs);
+  setTimeout(()=>{
+    fetch(GOOGLE_SCRIPT_URL,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body.toString(),signal:__ctrl.signal})
+      .then(async res=>{const t=await res.text();if(!res.ok)throw new Error(`HTTP ${res.status}: ${t}`);return JSON.parse(t);})
+      .then(j=>{clearTimeout(__timeoutId);sendingReport=false;if(j&&j.ok===true){statusEl.innerHTML=`✅ Laporan berhasil dikirim!`;statusEl.style.color="#28a745";}else throw new Error(j&&j.error||'Response tidak dikenali');})
+      .catch(e=>{clearTimeout(__timeoutId);sendingReport=false;statusEl.innerHTML=`❌ Gagal kirim laporan: ${e.message}`;statusEl.style.color="red";if(retryBtn)retryBtn.style.display='inline-block';});
+  },__jitterMs);
+}
+
+function getLeaderboard(){try{return JSON.parse(localStorage.getItem(CONFIG.leaderboardKey))||[];}catch(e){return[];}}
+function saveToLeaderboard(sc,total){
+  const modeLabel=battleMode?'Battle':(gameMode?'Game':(examMode?'Ujian':'Latihan'));
+  const pts=(battleMode||gameMode)?(battleMode?battlePoints:gamePoints):null;
+  const lb=getLeaderboard();lb.push({name:studentName||'Siswa',score:sc,total,points:pts,pct:total?Math.round((sc/total)*100):0,mode:modeLabel,date:new Date().toLocaleString('id-ID',{dateStyle:'short',timeStyle:'short'})});
+  lb.sort((a,b)=>(b.points||0)-(a.points||0)||b.pct-a.pct||b.score-a.score);
+  localStorage.setItem(CONFIG.leaderboardKey,JSON.stringify(lb.slice(0,CONFIG.maxLeaderboard)));
+}
+function renderLeaderboard(){
+  const lb=getLeaderboard();const c=document.getElementById('lb-content');
+  if(!lb.length){c.innerHTML='<p class="lb-empty">Belum ada skor tersimpan.</p>';return;}
+  let h='<table class="lb-table"><thead><tr><th>#</th><th>Nama</th><th>Hasil</th><th>Mode</th><th>Tanggal</th></tr></thead><tbody>';
+  lb.forEach((e,i)=>{const m=i===0?'🥇':i===1?'🥈':i===2?'🥉':(i+1);const res=(e.mode==='Game'||e.mode==='Battle')&&e.points!=null?`⭐ ${e.points} (${e.score}/${e.total})`:`${e.score}/${e.total} (${e.pct}%)`;h+=`<tr><td>${m}</td><td>${escapeHtml(e.name||'-')}</td><td>${res}</td><td>${e.mode}</td><td>${e.date}</td></tr>`;});
+  h+='</tbody></table>';c.innerHTML=h;
+}
+
+document.getElementById('copy-session-btn').addEventListener('click',copySessionLink);
+document.getElementById('start-normal-btn').onclick=startLatihan;
+document.getElementById('start-game-btn').onclick=()=>enterTeacherControlledLobby('game');
+document.getElementById('start-battle-btn').onclick=()=>enterTeacherControlledLobby('battle');
+document.getElementById('start-exam-btn').onclick=()=>enterTeacherControlledLobby('exam');
+document.getElementById('activate-shield-btn').onclick=activateShieldMode;
+document.getElementById('waiting-back-btn').onclick=async()=>{if(!confirm('Kembali ke Menu?'))return;cleanupListeners();clearQuizState();try{await fbRemoveStudent(myStudentId);}catch(e){}myStudentId=null;showScreen('menu-screen');};
+document.getElementById('restart-btn').onclick=()=>{cleanupListeners();clearQuizState();resultShown=false;quizEnded=false;wasKicked=false;pendingResult=null;if(battleMode)enterTeacherControlledLobby('battle');else if(gameMode)enterTeacherControlledLobby('game');else startLatihan();};
+document.getElementById('back-menu-btn').onclick=()=>{cleanupListeners();clearQuizState();showScreen('menu-screen');};
+document.getElementById('show-lb-btn').onclick=()=>{renderLeaderboard();showScreen('lb-screen');};
+document.getElementById('lb-back-btn').onclick=()=>showScreen('menu-screen');
+document.getElementById('clear-lb-btn').onclick=()=>{if(confirm('Hapus semua skor?')){localStorage.removeItem(CONFIG.leaderboardKey);renderLeaderboard();}};
+document.getElementById('retry-send-btn').onclick=()=>{if(lastReportPayload&&!sendingReport)sendReportToGoogleSheets(lastReportPayload.score,lastReportPayload.total,lastReportPayload.pct,lastReportPayload.wrong,lastReportPayload.note);};
+
+function updateMenuInfo(){document.getElementById('menu-subtitle').textContent=`${QUESTIONS.length} Soal • BUKU IRODORI PINK, KUNING, ORANYE`;document.getElementById('timer-badge').textContent=`⏱️ Min ${CONFIG.minTimePerQuestion}s (adaptif)`;}
+function init(){
+  updateMenuInfo();updateSessionUI();isTeacher=detectRole();
+  if(isTeacher){try{initTeacherPanel();}catch(e){alert('Gagal inisialisasi panel guru: '+e.message);}}
+  else{if(!tryResumeQuiz())showScreen('menu-screen');}
+}
+init();
+</script>
+</body>
+</html>
